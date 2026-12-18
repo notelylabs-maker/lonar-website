@@ -14,7 +14,12 @@ Search the files for `[CHECK]` to find where each missing detail goes.
 - [x] **Visual upgrade (Dec 2026):** cinematic full-bleed hero slideshow, paper-reel motif, intro animation, word-by-word statement, live product showcase, interactive corrugated-board diagram, pinned scroll "Between the mill and the production line" story, swipeable industries gallery, photo heroes on inner pages, Products dropdown menu.
 - [x] **Quote form:** conditional fields (GSM and reel/sheet size for paper and board; quality for agricultural commodities), required delivery location, one-request-per-minute limit per browser.
 
+- [x] **New brand (Dec 2026):** the navy + copper logo supplied by Lonar, redrawn as clean SVG (light/dark, icon-only, favicons, PNGs) and the whole site recoloured to midnight navy, ivory, copper and white.
+- [x] **Photography:** added licensed Pexels photos for maize, grain silos, freight, printing and board (see `assets/images/photos/CREDITS.md`).
+
 ## Needed before launch
+
+- [ ] **Original logo files:** the SVG logo is a careful redraw from the image supplied. If Lonar has the designer's original vector files (AI, EPS, SVG or PDF), send them and they will replace the redraw.
 
 - [ ] **Web3Forms access key** (free; Web3Forms also does the server-side checks and spam filtering, since GitHub Pages has no server of its own): go to web3forms.com with info@ltc-ltd.net, get the key emailed to that inbox, and paste it into `web3formsKey` in `assets/js/main.js`. Until then the form opens the visitor's email app with the enquiry written out.
 - [ ] **Verified office location:** "Plot 294, Leventis Close, CBD, Abuja" resolves on Google Maps to Fraser Suites. Confirm whether Lonar's office is inside that building (and which floor/suite), or send the correct address and map coordinates. A map will only be added once verified.

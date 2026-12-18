@@ -32,3 +32,18 @@ Free to use under the Pixabay Content License; attribution not required. Illustr
 | paper-reel-white | https://pixabay.com/photos/327857/ | 1280x960 |
 | paper-reel-machine | https://pixabay.com/photos/279007/ | 1280x960 |
 | corrugated-roll | https://pixabay.com/photos/1388553/ | 1280x853 |
+
+## Added December 2026 (Pexels)
+
+Free to use under the Pexels License; attribution not required. Illustrative stock photos, not Lonar's own premises or stock.
+
+| File | Source |
+|---|---|
+| maize-kernels | https://www.pexels.com/photo/30204262/ |
+| maize-sacks | https://www.pexels.com/photo/32506154/ |
+| silos-twilight | https://www.pexels.com/photo/29378733/ |
+| print-machines | https://www.pexels.com/photo/41088462/ |
+| brown-paper-stack | https://www.pexels.com/photo/7654123/ |
+| cardboard-texture | https://www.pexels.com/photo/29918289/ |
+| forklift-warehouse | https://www.pexels.com/photo/14688876/ |
+| cargo-ship-sunset | https://www.pexels.com/photo/34106183/ |

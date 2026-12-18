@@ -6,8 +6,8 @@
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
     { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }
   ],
-  "theme_color": "#062815",
-  "background_color": "#F7F4EC",
+  "theme_color": "#08182D",
+  "background_color": "#F6F2EA",
   "display": "browser",
   "start_url": "./"
 }

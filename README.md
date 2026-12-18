@@ -13,7 +13,8 @@ in any text editor (Notepad works; the free **Visual Studio Code** is nicer).
 | `privacy.html`, `terms.html` | Privacy policy and terms of use |
 | `404.html` | The "page not found" page |
 | `assets/css/style.css` | All the styling. Colours, fonts and spacing are at the very top, under `:root` |
-| `assets/js/main.js` | Animations, the mobile menu and the quote form. Settings (email, form key, analytics) are at the top |
+| `assets/js/main.js` | Menu, reveals, slideshow, product showcase, supply-chain story and the quote form. Settings (email, form key, analytics) are at the top |
+| `assets/js/motion.js` | Extra motion: reading progress, section rail, cursor label, magnetic buttons, expanding image |
 | `assets/images/photos/` | Website photos (each in three sizes) |
 | `assets/images/brand/` | Logo files: `lonar-logo.svg` (dark, for light backgrounds), `lonar-logo-light.svg` (for dark backgrounds), `lonar-mark*.svg` (icon only), plus transparent PNG copies for documents and email signatures |
 | `assets/images/og-image.jpg` | The preview picture shown when the site is shared on WhatsApp, LinkedIn, etc. |
@@ -76,8 +77,9 @@ The site does not show prices. Prices are given in each quotation.
 
 At the top of `assets/css/style.css`:
 
-- `--green: #0A3D20` is the logo green; `--green-deep` is used for dark sections.
-- `--gold: #BF9140` is the logo gold.
+- `--navy: #0C2541` is the logo midnight navy; `--navy-deep` is used for dark sections.
+- `--copper: #C27A45` is the logo copper (`--copper-grad` is the copper gradient used on highlights).
+- Ivory `#F6F2EA` and white are the light backgrounds.
 - Headings use the **Archivo** font and body text uses **Inter** (both free, open-licence fonts stored in `assets/fonts`). Sizes are in `--fs-*`.
 
 ## Publishing changes
