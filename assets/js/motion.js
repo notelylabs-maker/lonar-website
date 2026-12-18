@@ -34,7 +34,7 @@
     fns.push(function () {
       var mid = window.innerHeight * 0.45, cur = -1;
       targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top < mid) cur = i; });
-      links.forEach(function (a, i) { a.classList.toggle('on', i === cur); if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      if (cur !== rail._cur) { rail._cur = cur; links.forEach(function (a, i) { a.classList.toggle('on', i === cur); if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); }
       rail.classList.toggle('off', window.scrollY < window.innerHeight * 0.6 || (foot && foot.getBoundingClientRect().top < window.innerHeight * 0.7));
     });
   }
@@ -96,20 +96,37 @@
   /* Hero glow follows the pointer */
   var hero = $('.hero');
   if (hero && fine && !reduce) {
+    var glow = $('.hero-glow', hero), gq = false, gx = 0, gy = 0;
     hero.addEventListener('pointermove', function (e) {
-      var r = hero.getBoundingClientRect();
-      hero.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
-      hero.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+      gx = e.clientX; gy = e.clientY + window.scrollY - hero.offsetTop;
+      if (glow && !gq) { gq = true; requestAnimationFrame(function () { gq = false; glow.style.setProperty('--gx', gx + 'px'); glow.style.setProperty('--gy', gy + 'px'); }); }
+    }, { passive: true });
+  }
+
+  /* Hero content drifts up and fades as the visitor scrolls away */
+  var heroIn = $('.hero-in');
+  if (heroIn && !reduce) {
+    var lastH = -1;
+    fns.push(function () {
+      var y = window.scrollY, vh = window.innerHeight;
+      if (y > vh * 1.2 && lastH === 1) return;
+      var k = clamp(y / vh, 0, 1);
+      heroIn.style.setProperty('--hy', (k * 90).toFixed(1) + 'px');
+      heroIn.style.setProperty('--ho', (1 - k * 1.1).toFixed(3));
+      lastH = k >= 1 ? 1 : 0;
     });
   }
 
   /* Expanding image, scrubbed by scroll position */
   $$('.expand').forEach(function (sec) {
     if (reduce) { sec.style.setProperty('--e', 0); return; }
+    var lastE = -1;
     fns.push(function () {
+      if (window.innerWidth < 1024) { if (lastE !== 0) { sec.style.setProperty('--e', 0); lastE = 0; } return; }
       var r = sec.getBoundingClientRect(), vh = window.innerHeight;
-      var p = clamp(-r.top / (r.height - vh), 0, 1);
-      sec.style.setProperty('--e', (1 - clamp(p / 0.7, 0, 1)).toFixed(4));
+      if (r.bottom < 0 || r.top > vh) return;
+      var e = +(1 - clamp((-r.top / (r.height - vh)) / 0.75, 0, 1)).toFixed(3);
+      if (e !== lastE) { sec.style.setProperty('--e', e); lastE = e; }
     });
   });
 

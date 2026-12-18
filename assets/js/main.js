@@ -122,10 +122,19 @@
     el.classList.add('split');
   });
 
+  /* ---------- Stagger: children of [data-stagger] reveal one after another ---------- */
+  $$('[data-stagger]').forEach(function (box) {
+    var step = parseInt(box.getAttribute('data-stagger'), 10) || 70;
+    Array.prototype.slice.call(box.children).forEach(function (c, i) {
+      if (!c.hasAttribute('data-reveal')) c.setAttribute('data-reveal', '');
+      c.style.setProperty('--d', i * step);
+    });
+  });
+
   /* ---------- Reveal on scroll ---------- */
   var heroSplits = $$('.hero .split, .page-hero .split');
   function revealHero() { heroSplits.forEach(function (el) { el.classList.add('in'); }); }
-  var revealEls = $$('[data-reveal], .split, .flute.draw').filter(function (el) { return heroSplits.indexOf(el) < 0; });
+  var revealEls = $$('[data-reveal], .split, .flute.draw, .foot-word').filter(function (el) { return heroSplits.indexOf(el) < 0; });
   if ('IntersectionObserver' in window && !reduce) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
@@ -144,20 +153,26 @@
   window.addEventListener('scroll', requestScroll, { passive: true });
   window.addEventListener('resize', requestScroll);
 
-  /* Parallax */
-  var para = $$('[data-parallax]');
+  /* Parallax: read every position first, then write (no layout thrashing). Wide screens only. */
+  var para = $$('[data-parallax]').map(function (el) { return { el: el, img: el.querySelector('img'), amt: parseFloat(el.getAttribute('data-parallax')) || 40 }; });
   if (para.length && !reduce) {
     scrollFns.push(function () {
+      if (window.innerWidth < 900) return;
       var vh = window.innerHeight;
-      para.forEach(function (el) {
-        var r = el.getBoundingClientRect();
-        if (r.bottom < -100 || r.top > vh + 100) return;
-        var p = (r.top + r.height / 2 - vh / 2) / vh;
-        var amt = parseFloat(el.getAttribute('data-parallax')) || 40;
-        var im = el.querySelector('img');
-        if (im) im.style.transform = 'translate3d(0,' + (p * -amt).toFixed(1) + 'px,0) scale(1.12)';
+      var rects = para.map(function (p) { return p.el.getBoundingClientRect(); });
+      para.forEach(function (p, i) {
+        var r = rects[i];
+        if (!p.img || r.bottom < -100 || r.top > vh + 100) return;
+        var k = (r.top + r.height / 2 - vh / 2) / vh;
+        p.img.style.transform = 'translate3d(0,' + (k * -p.amt).toFixed(1) + 'px,0) scale(1.12)';
       });
     });
+  }
+
+  /* Rotating reel motif: only spins while on screen */
+  if ('IntersectionObserver' in window && !reduce) {
+    var rio = new IntersectionObserver(function (es) { es.forEach(function (en) { en.target.classList.toggle('spin', en.isIntersecting); }); });
+    $$('.reel-bg').forEach(function (r) { rio.observe(r); });
   }
 
   /* Word-by-word statement */
@@ -221,6 +236,8 @@
     });
     scrollFns.push(function () {
       if (window.innerWidth < 960) return;
+      var box = sc.getBoundingClientRect();
+      if (box.bottom < 0 || box.top > window.innerHeight) return;
       var mid = window.innerHeight * 0.5, best = active, bestD = 1e9;
       items.forEach(function (it, i) { var r = it.getBoundingClientRect(); var d = Math.abs(r.top + r.height / 2 - mid); if (d < bestD) { bestD = d; best = i; } });
       var r0 = sc.getBoundingClientRect();
@@ -263,6 +280,7 @@
     };
     scrollFns.push(function () {
       var r = chain.getBoundingClientRect(), vh = window.innerHeight;
+      if (r.bottom < -vh || r.top > vh * 2) return;
       var pinned = window.innerWidth >= 1024 && !root.classList.contains('still');
       if (pinned) {
         var p = clamp(-r.top / (r.height - vh), 0, 1);
@@ -448,7 +466,7 @@
           if (!(res.ok && res.j && res.j.success)) throw new Error((res.j && res.j.message) || 'Send failed');
           try { localStorage.setItem('lonar-quote-sent', String(Date.now())); } catch (err) {}
           form.reset(); fillProducts();
-          say('ok', '<strong>Thank you, your request has been sent.</strong> We will reply to ' + d.email.replace(/</g, '') + ' as soon as possible, usually within one working day.');
+          say('ok', '<strong>Thank you, your request has been sent.</strong> We will reply to ' + d.email.replace(/</g, '') + ' as soon as possible.');
         })
         .catch(function () {
           say('bad', '<strong>Sorry, your request could not be sent.</strong> Please try again in a moment, or email us directly at <a href="mailto:' + CONFIG.email + '">' + CONFIG.email + '</a>.');
