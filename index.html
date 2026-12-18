@@ -27,11 +27,12 @@
 <link rel="preload" href="assets/fonts/inter-latin-3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/style.css">
-<script>document.documentElement.className+=" js";</script>
+<script>(function(d){var c=" js";try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)c+=" still";if(sessionStorage.getItem("lonar-intro"))c+=" seen"}catch(e){}d.className+=c})(document.documentElement);</script>
 <script src="assets/js/main.js" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://notelylabs-maker.github.io/lonar-website/#organization", "name": "Lonar Trading Company Limited", "legalName": "Lonar Trading Company Limited", "url": "https://notelylabs-maker.github.io/lonar-website/", "logo": "https://notelylabs-maker.github.io/lonar-website/assets/images/brand/lonar-logo.png", "description": "Nigerian trading and sourcing company focused on paper and paper-related raw materials for paper converting, printing, packaging and carton manufacturing, with a secondary activity in selected agricultural commodities.", "email": "info@ltc-ltd.net", "identifier": {"@type": "PropertyValue", "propertyID": "CAC RC Number", "value": "RC 8080526"}, "address": {"@type": "PostalAddress", "streetAddress": "Plot 294, Leventis Close", "addressLocality": "Central Business District, Abuja", "addressRegion": "FCT", "addressCountry": "NG"}, "areaServed": {"@type": "Country", "name": "Nigeria"}, "knowsAbout": ["Kraftliner", "Testliner", "White top testliner", "Fluting paper", "Packaging board", "Paperboard", "Corrugated packaging materials", "Carton manufacturing materials", "Maize", "Grains"], "contactPoint": {"@type": "ContactPoint", "email": "info@ltc-ltd.net", "contactType": "sales", "areaServed": "NG", "availableLanguage": ["English"]}}</script>
 </head>
 <body>
+<div class="intro-curtain" aria-hidden="true"><svg viewBox="0 0 100 87"><path fill="#D8B676" d="M50 0L100 26v15L50 15 0 41V26z"/><path fill="#F3EFE5" d="M50 23L100 49v15L50 38 0 64V49z"/><path fill="#F3EFE5" d="M50 46L100 72v15L50 61 0 87V72z"/></svg></div>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-in">
@@ -39,17 +40,15 @@
       <img class="on-dark" src="assets/images/brand/lonar-logo-light.svg" alt="" width="604" height="104">
       <img class="on-light" src="assets/images/brand/lonar-logo.svg" alt="" width="604" height="104">
     </a>
-    <nav class="nav" aria-label="Main"><ul><li><a href="about.html">About</a></li><li><a href="products.html">Products</a></li><li><a href="industries.html">Industries</a></li><li><a href="services.html">Services</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+    <nav class="nav" aria-label="Main"><ul><li><a class="top" href="about.html">About</a></li><li class="has-dd"><a class="top" href="products.html">Products<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><div class="dd"><div class="wrap dd-in"><div class="dd-intro"><h2>Products</h2><p>Paper grades and packaging board, quoted to your specification.</p><a class="link" href="products.html"><span>Full catalogue</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div><div><h2>Paper grades</h2><ul><li><a href="products.html#kraftliner">Kraftliner<small>01</small></a></li><li><a href="products.html#testliner">Testliner<small>02</small></a></li><li><a href="products.html#white-top">White Top Testliner<small>03</small></a></li><li><a href="products.html#fluting">Fluting paper<small>04</small></a></li></ul></div><div><h2>Board &amp; materials</h2><ul><li><a href="products.html#packaging-board">Packaging board<small>05</small></a></li><li><a href="products.html#paperboard">Paperboard<small>06</small></a></li><li><a href="products.html#carton-materials">Carton-making materials<small>07</small></a></li><li><a href="products.html#corrugated-materials">Corrugated materials<small>08</small></a></li></ul></div><a class="dd-feature" href="agriculture.html"><img src="assets/images/photos/container-port-640.webp" srcset="assets/images/photos/container-port-640.webp 640w, assets/images/photos/container-port-1080.webp 1080w, assets/images/photos/container-port-1600.webp 1600w, assets/images/photos/container-port-2400.webp 2400w" sizes="300px" width="2400" height="1800" alt="" decoding="async" loading="lazy"><span>Also: Agricultural commodities &rarr;</span></a></div></div></li><li><a class="top" href="industries.html">Industries</a></li><li><a class="top" href="services.html">Services</a></li><li><a class="top" href="contact.html">Contact</a></li></ul></nav>
     <a class="btn btn--gold btn--sm header-cta" href="contact.html#quote">Request a Quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu"><span class="menu-label">Menu</span><span class="bars" aria-hidden="true"></span></button>
   </div>
 </header>
 <div class="mobile-menu" id="mobile-menu">
-  <nav aria-label="Mobile"><ul class="primary"><li><a href="index.html" style="--i:0" aria-current="page">Home<small>01</small></a></li><li><a href="about.html" style="--i:1">About<small>02</small></a></li><li><a href="products.html" style="--i:2">Products<small>03</small></a></li><li><a href="industries.html" style="--i:3">Industries<small>04</small></a></li><li><a href="services.html" style="--i:4">Services<small>05</small></a></li><li><a href="contact.html" style="--i:5">Contact<small>06</small></a></li></ul></nav>
-  <ul class="secondary">
-    <li><a href="agriculture.html">Agricultural commodities</a></li>
-    <li><a href="privacy.html">Privacy policy</a></li>
-  </ul>
+  <img class="reel-bg" src="assets/images/reel.svg" alt="" aria-hidden="true" width="1000" height="1000" loading="lazy">
+  <nav aria-label="Mobile"><ul class="primary"><li><a href="index.html" style="--i:0" aria-current="page">Home<small>01</small></a></li><li><a href="about.html" style="--i:1">About<small>02</small></a></li><li><a href="products.html" style="--i:2">Products<small>03</small></a><div class="sub"><a href="products.html#kraftliner">Kraftliner</a><a href="products.html#testliner">Testliner</a><a href="products.html#white-top">White Top Testliner</a><a href="products.html#fluting">Fluting paper</a><a href="products.html#packaging-board">Packaging board</a><a href="products.html#paperboard">Paperboard</a></div></li><li><a href="industries.html" style="--i:3">Industries<small>04</small></a></li><li><a href="services.html" style="--i:4">Services<small>05</small></a></li><li><a href="contact.html" style="--i:5">Contact<small>06</small></a></li></ul></nav>
+  <ul class="secondary sub"><li><a href="agriculture.html">Agricultural commodities</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul>
   <div class="mobile-menu-foot">
     <a class="btn btn--gold" href="contact.html#quote">Request a Quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
     <a href="mailto:info@ltc-ltd.net">info@ltc-ltd.net</a>
@@ -58,167 +57,214 @@
 <main id="main">
 
 <!-- ============ HERO ============ -->
-<section class="hero dark" aria-labelledby="hero-title">
-  <div class="wrap">
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <p class="label hero-fade">Paper &amp; packaging raw materials · Nigeria</p>
-        <h1 id="hero-title" data-split>Paper and board,<br>sourced for Nigeria&rsquo;s<br><em>packaging industry.</em></h1>
-        <p class="lead hero-fade" style="--d:350">Lonar Trading Company Limited supplies kraftliner, testliner, white top testliner, fluting paper and packaging board to paper converters, printers, packaging producers and carton manufacturers.</p>
-        <div class="btn-row hero-fade" style="--d:480">
-          <a class="btn btn--gold" href="contact.html#quote">Request a Quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
-          <a class="btn btn--ghost-light" href="products.html">View products</a>
-        </div>
-        <p class="meta hero-fade" style="--d:600"><span>Trading &amp; sourcing</span><span>Abuja, FCT</span><span>RC 8080526</span></p>
-      </div>
-      <div class="hero-visual" aria-hidden="true">
-        <div class="stack">
-          <div class="ph ph--main" style="--i:0"><img src="assets/images/photos/paper-reels-warehouse-1280.webp" srcset="assets/images/photos/paper-reels-warehouse-640.webp 640w, assets/images/photos/paper-reels-warehouse-1080.webp 1080w, assets/images/photos/paper-reels-warehouse-1280.webp 1280w" sizes="(min-width: 960px) 44vw, 92vw" width="1280" height="853" alt="" decoding="async" fetchpriority="high"></div>
-          <div class="ph ph--a" style="--i:1"><img src="assets/images/photos/kraft-roll-close-640.webp" srcset="assets/images/photos/kraft-roll-close-640.webp 640w, assets/images/photos/kraft-roll-close-1080.webp 1080w, assets/images/photos/kraft-roll-close-1600.webp 1600w" sizes="(min-width: 960px) 20vw, 40vw" width="1600" height="1065" alt="" decoding="async" loading="lazy"></div>
-          <div class="ph ph--tag" style="--i:2"><span class="k">Paper grades</span><ul><li>Kraftliner</li><li>Testliner</li><li>White Top Testliner</li><li>Fluting paper</li></ul></div>
-        </div>
-      </div>
+<section class="hero grain" aria-labelledby="hero-title">
+  <div class="hero-slides" aria-hidden="true"><figure class="on"><img src="assets/images/photos/paper-reels-warehouse-1280.webp" srcset="assets/images/photos/paper-reels-warehouse-640.webp 640w, assets/images/photos/paper-reels-warehouse-1080.webp 1080w, assets/images/photos/paper-reels-warehouse-1280.webp 1280w" sizes="100vw" width="1280" height="853" alt="" decoding="async" fetchpriority="high"></figure><figure class=""><img src="assets/images/photos/kraft-rolls-green-1600.webp" srcset="assets/images/photos/kraft-rolls-green-640.webp 640w, assets/images/photos/kraft-rolls-green-1080.webp 1080w, assets/images/photos/kraft-rolls-green-1600.webp 1600w" sizes="100vw" width="1600" height="2405" alt="" decoding="async" loading="lazy"></figure><figure class=""><img src="assets/images/photos/corrugated-board-edges-1600.webp" srcset="assets/images/photos/corrugated-board-edges-640.webp 640w, assets/images/photos/corrugated-board-edges-1080.webp 1080w, assets/images/photos/corrugated-board-edges-1600.webp 1600w" sizes="100vw" width="1600" height="1060" alt="" decoding="async" loading="lazy"></figure><figure class=""><img src="assets/images/photos/container-port-1600.webp" srcset="assets/images/photos/container-port-640.webp 640w, assets/images/photos/container-port-1080.webp 1080w, assets/images/photos/container-port-1600.webp 1600w, assets/images/photos/container-port-2400.webp 2400w" sizes="100vw" width="2400" height="1800" alt="" decoding="async" loading="lazy"></figure></div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <img class="reel-bg" src="assets/images/reel.svg" alt="" aria-hidden="true" width="1000" height="1000">
+  <div class="wrap hero-in">
+    <p class="label hero-fade" style="color:var(--gold-light)">Paper &amp; packaging raw materials · Nigeria</p>
+    <h1 id="hero-title" data-split>Paper and board,<br>sourced for Nigeria&rsquo;s<br><em>packaging industry.</em></h1>
+    <p class="lead hero-fade" style="--d:420">Lonar Trading Company Limited supplies kraftliner, testliner, white top testliner, fluting paper and packaging board to converters, printers, packaging producers and carton manufacturers.</p>
+    <div class="btn-row hero-fade" style="--d:560">
+      <a class="btn btn--gold" href="contact.html#quote">Request a Quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn--ghost-light" href="products.html">View products</a>
     </div>
-    <div class="hero-foot">
-      <svg class="flute draw" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M0 14.0 Q 12.0 4.0 24.0 14.0 Q 36.0 24.0 48.0 14.0 Q 60.0 4.0 72.0 14.0 Q 84.0 24.0 96.0 14.0 Q 108.0 4.0 120.0 14.0 Q 132.0 24.0 144.0 14.0 Q 156.0 4.0 168.0 14.0 Q 180.0 24.0 192.0 14.0 Q 204.0 4.0 216.0 14.0 Q 228.0 24.0 240.0 14.0 Q 252.0 4.0 264.0 14.0 Q 276.0 24.0 288.0 14.0 Q 300.0 4.0 312.0 14.0 Q 324.0 24.0 336.0 14.0 Q 348.0 4.0 360.0 14.0 Q 372.0 24.0 384.0 14.0 Q 396.0 4.0 408.0 14.0 Q 420.0 24.0 432.0 14.0 Q 444.0 4.0 456.0 14.0 Q 468.0 24.0 480.0 14.0 Q 492.0 4.0 504.0 14.0 Q 516.0 24.0 528.0 14.0 Q 540.0 4.0 552.0 14.0 Q 564.0 24.0 576.0 14.0 Q 588.0 4.0 600.0 14.0 Q 612.0 24.0 624.0 14.0 Q 636.0 4.0 648.0 14.0 Q 660.0 24.0 672.0 14.0 Q 684.0 4.0 696.0 14.0 Q 708.0 24.0 720.0 14.0 Q 732.0 4.0 744.0 14.0 Q 756.0 24.0 768.0 14.0 Q 780.0 4.0 792.0 14.0 Q 804.0 24.0 816.0 14.0 Q 828.0 4.0 840.0 14.0 Q 852.0 24.0 864.0 14.0 Q 876.0 4.0 888.0 14.0 Q 900.0 24.0 912.0 14.0 Q 924.0 4.0 936.0 14.0 Q 948.0 24.0 960.0 14.0 Q 972.0 4.0 984.0 14.0 Q 996.0 24.0 1008.0 14.0 Q 1020.0 4.0 1032.0 14.0 Q 1044.0 24.0 1056.0 14.0 Q 1068.0 4.0 1080.0 14.0 Q 1092.0 24.0 1104.0 14.0 Q 1116.0 4.0 1128.0 14.0 Q 1140.0 24.0 1152.0 14.0 Q 1164.0 4.0 1176.0 14.0 Q 1188.0 24.0 1200.0 14.0"/></svg>
-      <nav class="grades" aria-label="Paper grades"><a href="products.html#kraftliner"><span class="n">01</span><span class="t">Kraftliner</span><span class="d">Virgin-fibre liner for strength and moisture resistance</span></a><a href="products.html#testliner"><span class="n">02</span><span class="t">Testliner</span><span class="d">Recycled-fibre liner for everyday corrugated cartons</span></a><a href="products.html#white-top"><span class="n">03</span><span class="t">White Top Testliner</span><span class="d">A bright, printable white surface for branded boxes</span></a><a href="products.html#fluting"><span class="n">04</span><span class="t">Fluting paper</span><span class="d">The corrugating medium that gives board its rigidity</span></a></nav>
-    </div>
+  </div>
+  <div class="hero-bar hero-fade" style="--d:700">
+    <div class="wrap"><button class="slide-tab on" type="button" data-slide="0" aria-label="Show photo 1: Paper reels"><b>01</b>Paper reels</button><button class="slide-tab" type="button" data-slide="1" aria-label="Show photo 2: Kraft papers"><b>02</b>Kraft papers</button><button class="slide-tab" type="button" data-slide="2" aria-label="Show photo 3: Corrugated board"><b>03</b>Corrugated board</button><button class="slide-tab" type="button" data-slide="3" aria-label="Show photo 4: Freight and trade"><b>04</b>Freight &amp; trade</button><a class="scroll-cue" href="#intro">Scroll<i></i></a></div>
   </div>
 </section>
 
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Kraftliner<i></i></span><span><em>Testliner</em><i></i></span><span>White Top Testliner<i></i></span><span><em>Fluting</em><i></i></span><span>Packaging board<i></i></span><span><em>Paperboard</em><i></i></span><span>Carton materials<i></i></span><span><em>Maize &amp; grains</em><i></i></span><span>Kraftliner<i></i></span><span><em>Testliner</em><i></i></span><span>White Top Testliner<i></i></span><span><em>Fluting</em><i></i></span><span>Packaging board<i></i></span><span><em>Paperboard</em><i></i></span><span>Carton materials<i></i></span><span><em>Maize &amp; grains</em><i></i></span></div></div>
+
 <!-- ============ INTRODUCTION ============ -->
-<section class="section" aria-labelledby="intro-title">
+<section class="section" id="intro" aria-labelledby="intro-title">
   <div class="wrap intro">
-    <div><p class="label" data-reveal>Who we are</p></div>
     <div>
+      <p class="label" data-reveal>Who we are</p>
       <h2 id="intro-title" class="sr-only">Who we are</h2>
-      <p class="statement" data-reveal>Lonar is a Nigerian trading and sourcing company. Our focus is <strong>paper and paper-related raw materials</strong>: the liners, fluting and board that the country&rsquo;s converters, printers and carton makers turn into packaging.</p>
-      <dl class="facts" data-reveal style="--d:120">
+      <p class="statement mt-m" data-scrub>Lonar is a Nigerian trading and sourcing company. Our focus is paper and paper-related raw materials: the liners, fluting and board that the country&rsquo;s converters, printers and carton makers turn into packaging.</p>
+      <dl class="facts" data-reveal>
         <div><dt>What we do</dt><dd>Source and trade paper grades and packaging board, to specification</dd></div>
         <div><dt>Who we serve</dt><dd>Converters, printers, packaging and carton manufacturers</dd></div>
         <div><dt>Also</dt><dd>Selected agricultural commodities, including maize</dd></div>
       </dl>
+      <p class="mt-m" data-reveal><a class="link" href="about.html"><span>About Lonar</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></p>
+    </div>
+    <div class="intro-media" data-reveal="fade">
+      <figure class="a parallax" data-parallax="40"><img src="assets/images/photos/kraft-roll-close-1080.webp" srcset="assets/images/photos/kraft-roll-close-640.webp 640w, assets/images/photos/kraft-roll-close-1080.webp 1080w, assets/images/photos/kraft-roll-close-1600.webp 1600w" sizes="(min-width: 960px) 36vw, 80vw" width="1600" height="1065" alt="Close-up of a rolled kraft paper reel" decoding="async" loading="lazy"></figure>
+      <figure class="b" data-reveal="img" style="--d:200"><img src="assets/images/photos/paper-sheets-corner-640.webp" srcset="assets/images/photos/paper-sheets-corner-640.webp 640w, assets/images/photos/paper-sheets-corner-1080.webp 1080w, assets/images/photos/paper-sheets-corner-1600.webp 1600w" sizes="(min-width: 960px) 18vw, 42vw" width="1600" height="1067" alt="Stacked paper sheets seen at the corner" decoding="async" loading="lazy"></figure>
     </div>
   </div>
 </section>
 
-<!-- ============ CORE BUSINESS ============ -->
-<section class="section stone" aria-labelledby="biz-title">
-  <div class="wrap">
-    <div class="section-head section-head--split">
-      <div><p class="label" data-reveal>Our business</p><h2 id="biz-title" class="mt-s" data-reveal>Paper first. <em>Focused by design.</em></h2></div>
-      <p class="lead" data-reveal style="--d:100">We deliberately do not trade everything. Paper and packaging materials are our core business; selected agricultural commodities are a smaller, complementary activity.</p>
-    </div>
-    <div class="biz">
-      <article data-reveal>
-        <div class="media" data-parallax="30"><img src="assets/images/photos/forklift-board-warehouse-1080.webp" srcset="assets/images/photos/forklift-board-warehouse-640.webp 640w, assets/images/photos/forklift-board-warehouse-1080.webp 1080w, assets/images/photos/forklift-board-warehouse-1600.webp 1600w" sizes="(min-width: 900px) 64vw, 100vw" width="1600" height="2844" alt="Stacks of corrugated board sheets in a warehouse" decoding="async" loading="lazy"></div>
-        <div class="body">
-          <span class="tag">Primary business</span>
-          <h3>Paper &amp; paper-related raw materials</h3>
-          <p class="muted">Kraftliner, testliner, white top testliner and fluting paper in reels, together with packaging board, paperboard and the materials used to make cartons and corrugated boxes.</p>
-          <ul><li>Kraftliner</li><li>Testliner</li><li>White Top Testliner</li><li>Fluting</li><li>Packaging board</li><li>Paperboard</li></ul>
-          <a class="link" href="products.html"><span>Explore paper &amp; board</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
-        </div>
-      </article>
-      <article class="biz--secondary" data-reveal style="--d:120">
-        <div class="agri-art"><svg viewBox="0 0 180 180" width="180" height="180" aria-hidden="true" focusable="false" style="width:72%;height:auto"><g fill="none" stroke="#7E5C1E" stroke-width="1.3"><rect x="45.3" y="18" width="11" height="12" rx="5"/><rect x="55.1" y="18" width="11" height="12" rx="5"/><rect x="64.9" y="18" width="11" height="12" rx="5"/><rect x="74.7" y="18" width="11" height="12" rx="5"/><rect x="84.5" y="18" width="11" height="12" rx="5"/><rect x="94.3" y="18" width="11" height="12" rx="5"/><rect x="46.5" y="33" width="11" height="12" rx="5"/><rect x="57.4" y="33" width="11" height="12" rx="5"/><rect x="68.2" y="33" width="11" height="12" rx="5"/><rect x="79.1" y="33" width="11" height="12" rx="5"/><rect x="89.9" y="33" width="11" height="12" rx="5"/><rect x="36.9" y="48" width="11" height="12" rx="5"/><rect x="48.8" y="48" width="11" height="12" rx="5"/><rect x="60.7" y="48" width="11" height="12" rx="5"/><rect x="72.6" y="48" width="11" height="12" rx="5"/><rect x="84.5" y="48" width="11" height="12" rx="5"/><rect x="96.4" y="48" width="11" height="12" rx="5"/><rect x="39.2" y="63" width="11" height="12" rx="5"/><rect x="52.1" y="63" width="11" height="12" rx="5"/><rect x="65.1" y="63" width="11" height="12" rx="5"/><rect x="78.0" y="63" width="11" height="12" rx="5"/><rect x="91.0" y="63" width="11" height="12" rx="5"/><rect x="28.5" y="78" width="11" height="12" rx="5"/><rect x="42.5" y="78" width="11" height="12" rx="5"/><rect x="56.5" y="78" width="11" height="12" rx="5"/><rect x="70.5" y="78" width="11" height="12" rx="5"/><rect x="84.5" y="78" width="11" height="12" rx="5"/><rect x="98.5" y="78" width="11" height="12" rx="5"/><rect x="39.2" y="93" width="11" height="12" rx="5"/><rect x="52.1" y="93" width="11" height="12" rx="5"/><rect x="65.1" y="93" width="11" height="12" rx="5"/><rect x="78.0" y="93" width="11" height="12" rx="5"/><rect x="91.0" y="93" width="11" height="12" rx="5"/><rect x="36.9" y="108" width="11" height="12" rx="5"/><rect x="48.8" y="108" width="11" height="12" rx="5"/><rect x="60.7" y="108" width="11" height="12" rx="5"/><rect x="72.6" y="108" width="11" height="12" rx="5"/><rect x="84.5" y="108" width="11" height="12" rx="5"/><rect x="96.4" y="108" width="11" height="12" rx="5"/><rect x="46.5" y="123" width="11" height="12" rx="5"/><rect x="57.4" y="123" width="11" height="12" rx="5"/><rect x="68.2" y="123" width="11" height="12" rx="5"/><rect x="79.1" y="123" width="11" height="12" rx="5"/><rect x="89.9" y="123" width="11" height="12" rx="5"/><rect x="45.3" y="138" width="11" height="12" rx="5"/><rect x="55.1" y="138" width="11" height="12" rx="5"/><rect x="64.9" y="138" width="11" height="12" rx="5"/><rect x="74.7" y="138" width="11" height="12" rx="5"/><rect x="84.5" y="138" width="11" height="12" rx="5"/><rect x="94.3" y="138" width="11" height="12" rx="5"/></g><path d="M90 160c-30-6-52-30-58-62M90 160c30-6 52-30 58-62" fill="none" stroke="#0A3D20" stroke-width="1.6"/><path d="M90 172V160" stroke="#0A3D20" stroke-width="1.6"/></svg></div>
-        <div class="body">
-          <span class="tag">Secondary activity</span>
-          <h3>Agricultural commodities</h3>
-          <p class="muted">Sourcing and trading of maize and selected grains for commercial buyers.</p>
-          <a class="link" href="agriculture.html"><span>Agricultural commodities</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
-        </div>
-      </article>
+<!-- ============ PAPER FIRST ============ -->
+<section class="paper-first dark grain" aria-labelledby="pf-title">
+  <figure class="pf-media parallax" data-parallax="60"><img src="assets/images/photos/forklift-board-warehouse-1600.webp" srcset="assets/images/photos/forklift-board-warehouse-640.webp 640w, assets/images/photos/forklift-board-warehouse-1080.webp 1080w, assets/images/photos/forklift-board-warehouse-1600.webp 1600w" sizes="(min-width: 960px) 50vw, 100vw" width="1600" height="2844" alt="Stacks of board in a warehouse" decoding="async" loading="lazy"><span class="tag"><b>01</b><span>Primary business</span></span></figure>
+  <div class="pf-body">
+    <p class="label" data-reveal>Our business</p>
+    <h2 id="pf-title" data-split>Paper first.<br><em>Focused by design.</em></h2>
+    <p class="lead" data-reveal>We deliberately do not trade everything. Paper and packaging raw materials are our core business, and the reason most customers come to us.</p>
+    <ul class="pf-list" role="list" data-reveal>
+      <li><a href="products.html#paper-grades"><span class="num">01</span>Paper grades: liners &amp; fluting <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
+      <li><a href="products.html#board"><span class="num">02</span>Packaging board &amp; paperboard <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
+      <li><a href="products.html#carton-materials"><span class="num">03</span>Carton &amp; corrugated materials <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
+    </ul>
+    <div class="agri-strip" data-reveal>
+      <span class="ico"><svg viewBox="0 0 40 40" fill="none" stroke="#D8B676" stroke-width="1.2" aria-hidden="true"><path d="M20 36V8"/><path d="M20 12c-4-1-6-4-6-7 4 1 6 4 6 7zM20 12c4-1 6-4 6-7-4 1-6 4-6 7z"/><path d="M20 20c-4-1-7-4-7-8 4 1 7 4 7 8zM20 20c4-1 7-4 7-8-4 1-7 4-7 8z"/><path d="M20 28c-4-1-7-4-7-8 4 1 7 4 7 8zM20 28c4-1 7-4 7-8-4 1-7 4-7 8z"/></svg></span>
+      <p><span class="k">Secondary activity</span><strong>Agricultural commodities</strong>Maize and selected grains for commercial buyers.</p>
+      <a class="link" href="agriculture.html"><span>Learn more</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
 </section>
 
-<!-- ============ FEATURED PRODUCTS ============ -->
+<!-- ============ PRODUCT SHOWCASE ============ -->
 <section class="section" aria-labelledby="products-title">
   <div class="wrap">
     <div class="section-head section-head--split">
-      <div><p class="label" data-reveal>Products</p><h2 id="products-title" class="mt-s" data-reveal>The grades behind every corrugated box.</h2></div>
-      <p class="lead" data-reveal style="--d:100">Liners form the faces of corrugated board, fluting forms the wave between them, and board grades carry print and structure. Each is quoted to your specification.</p>
+      <div><p class="label" data-reveal>Products</p><h2 id="products-title" class="mt-s" data-split>The grades behind<br>every corrugated box.</h2></div>
+      <p class="lead" data-reveal>Liners form the faces of the board, fluting forms the wave between them, and board grades carry print and structure. Every grade is quoted to your specification.</p>
     </div>
-    <ul class="index-list" role="list" data-reveal>
-      <li><a href="products.html#kraftliner"><span class="n">01</span><span class="t">Kraftliner</span><span class="d">Virgin-fibre liner for strength and moisture resistance.</span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></li>
-      <li><a href="products.html#testliner"><span class="n">02</span><span class="t">Testliner</span><span class="d">Recycled-fibre liner for everyday corrugated cartons.</span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></li>
-      <li><a href="products.html#white-top"><span class="n">03</span><span class="t">White Top Testliner</span><span class="d">A bright, printable white surface for branded boxes.</span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></li>
-      <li><a href="products.html#fluting"><span class="n">04</span><span class="t">Fluting paper</span><span class="d">The corrugating medium that gives board its rigidity.</span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></li>
-      <li><a href="products.html#board"><span class="n">05</span><span class="t">Packaging board &amp; paperboard</span><span class="d">Board grades for folding cartons, rigid boxes, tubes and partitions.</span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></li>
-      <li><a href="products.html#board"><span class="n">06</span><span class="t">Carton &amp; corrugated materials</span><span class="d">Liner and fluting matched to your board construction.</span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></li>
-    </ul>
-    <div class="preview" aria-hidden="true"><img src="assets/images/photos/kraft-rolls-green-640.webp" srcset="assets/images/photos/kraft-rolls-green-640.webp 640w, assets/images/photos/kraft-rolls-green-1080.webp 1080w, assets/images/photos/kraft-rolls-green-1600.webp 1600w" sizes="300px" width="1600" height="2405" alt="" decoding="async" loading="lazy"><img src="assets/images/photos/kraft-roll-unwound-640.webp" srcset="assets/images/photos/kraft-roll-unwound-640.webp 640w, assets/images/photos/kraft-roll-unwound-1080.webp 1080w, assets/images/photos/kraft-roll-unwound-1600.webp 1600w" sizes="300px" width="1600" height="1065" alt="" decoding="async" loading="lazy"><img src="assets/images/photos/paper-reel-white-640.webp" srcset="assets/images/photos/paper-reel-white-640.webp 640w, assets/images/photos/paper-reel-white-1080.webp 1080w, assets/images/photos/paper-reel-white-1280.webp 1280w" sizes="300px" width="1280" height="960" alt="" decoding="async" loading="lazy"><img src="assets/images/photos/corrugated-roll-640.webp" srcset="assets/images/photos/corrugated-roll-640.webp 640w, assets/images/photos/corrugated-roll-1080.webp 1080w, assets/images/photos/corrugated-roll-1280.webp 1280w" sizes="300px" width="1280" height="853" alt="" decoding="async" loading="lazy"><img src="assets/images/photos/board-sheets-stack-640.webp" srcset="assets/images/photos/board-sheets-stack-640.webp 640w, assets/images/photos/board-sheets-stack-1080.webp 1080w, assets/images/photos/board-sheets-stack-1600.webp 1600w" sizes="300px" width="1600" height="1067" alt="" decoding="async" loading="lazy"><img src="assets/images/photos/corrugated-board-edges-640.webp" srcset="assets/images/photos/corrugated-board-edges-640.webp 640w, assets/images/photos/corrugated-board-edges-1080.webp 1080w, assets/images/photos/corrugated-board-edges-1600.webp 1600w" sizes="300px" width="1600" height="1060" alt="" decoding="async" loading="lazy"></div>
-    <div class="btn-row mt-m" data-reveal><a class="btn btn--ghost" href="products.html">Full product catalogue <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+    <div class="showcase">
+      <div class="sc-frame" aria-hidden="true"><img class="on" src="assets/images/photos/kraft-rolls-green-1080.webp" srcset="assets/images/photos/kraft-rolls-green-640.webp 640w, assets/images/photos/kraft-rolls-green-1080.webp 1080w, assets/images/photos/kraft-rolls-green-1600.webp 1600w" sizes="(min-width: 960px) 46vw, 1px" width="1600" height="2405" alt="" decoding="async" loading="lazy"><img src="assets/images/photos/kraft-roll-unwound-1080.webp" srcset="assets/images/photos/kraft-roll-unwound-640.webp 640w, assets/images/photos/kraft-roll-unwound-1080.webp 1080w, assets/images/photos/kraft-roll-unwound-1600.webp 1600w" sizes="(min-width: 960px) 46vw, 1px" width="1600" height="1065" alt="" decoding="async" loading="lazy"><img src="assets/images/photos/paper-reel-white-1080.webp" srcset="assets/images/photos/paper-reel-white-640.webp 640w, assets/images/photos/paper-reel-white-1080.webp 1080w, assets/images/photos/paper-reel-white-1280.webp 1280w" sizes="(min-width: 960px) 46vw, 1px" width="1280" height="960" alt="" decoding="async" loading="lazy"><img src="assets/images/photos/corrugated-roll-1080.webp" srcset="assets/images/photos/corrugated-roll-640.webp 640w, assets/images/photos/corrugated-roll-1080.webp 1080w, assets/images/photos/corrugated-roll-1280.webp 1280w" sizes="(min-width: 960px) 46vw, 1px" width="1280" height="853" alt="" decoding="async" loading="lazy"><img src="assets/images/photos/board-sheets-stack-1080.webp" srcset="assets/images/photos/board-sheets-stack-640.webp 640w, assets/images/photos/board-sheets-stack-1080.webp 1080w, assets/images/photos/board-sheets-stack-1600.webp 1600w" sizes="(min-width: 960px) 46vw, 1px" width="1600" height="1067" alt="" decoding="async" loading="lazy"><img src="assets/images/photos/forklift-board-warehouse-1080.webp" srcset="assets/images/photos/forklift-board-warehouse-640.webp 640w, assets/images/photos/forklift-board-warehouse-1080.webp 1080w, assets/images/photos/forklift-board-warehouse-1600.webp 1600w" sizes="(min-width: 960px) 46vw, 1px" width="1600" height="2844" alt="" decoding="async" loading="lazy"><div class="sc-cap"><span class="n">01</span><span class="t"><span class="sc-name">Kraftliner</span><small class="sc-kind">Paper grade</small></span></div></div>
+      <div>
+        <ol class="sc-list" role="list">
+        <li class="sc-item on" data-i="0" data-cap="Paper grade">
+          <a href="products.html#kraftliner"><span class="num">01</span><span class="t">Kraftliner</span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span><span class="d">Virgin-fibre liner for burst strength and moisture resistance in heavy-duty and export cartons.</span>
+          <span class="thumb"><img src="assets/images/photos/kraft-rolls-green-640.webp" srcset="assets/images/photos/kraft-rolls-green-640.webp 640w, assets/images/photos/kraft-rolls-green-1080.webp 1080w, assets/images/photos/kraft-rolls-green-1600.webp 1600w" sizes="(max-width: 959px) 92vw, 1px" width="1600" height="2405" alt="" decoding="async" loading="lazy"></span></a>
+        </li>
+        <li class="sc-item" data-i="1" data-cap="Paper grade">
+          <a href="products.html#testliner"><span class="num">02</span><span class="t">Testliner</span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span><span class="d">Recycled-fibre liner: the economical everyday choice for general-purpose corrugated cartons.</span>
+          <span class="thumb"><img src="assets/images/photos/kraft-roll-unwound-640.webp" srcset="assets/images/photos/kraft-roll-unwound-640.webp 640w, assets/images/photos/kraft-roll-unwound-1080.webp 1080w, assets/images/photos/kraft-roll-unwound-1600.webp 1600w" sizes="(max-width: 959px) 92vw, 1px" width="1600" height="1065" alt="" decoding="async" loading="lazy"></span></a>
+        </li>
+        <li class="sc-item" data-i="2" data-cap="Paper grade">
+          <a href="products.html#white-top"><span class="num">03</span><span class="t">White Top Testliner</span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span><span class="d">A bright, printable white surface for branded and shelf-ready packaging.</span>
+          <span class="thumb"><img src="assets/images/photos/paper-reel-white-640.webp" srcset="assets/images/photos/paper-reel-white-640.webp 640w, assets/images/photos/paper-reel-white-1080.webp 1080w, assets/images/photos/paper-reel-white-1280.webp 1280w" sizes="(max-width: 959px) 92vw, 1px" width="1280" height="960" alt="" decoding="async" loading="lazy"></span></a>
+        </li>
+        <li class="sc-item" data-i="3" data-cap="Paper grade">
+          <a href="products.html#fluting"><span class="num">04</span><span class="t">Fluting paper</span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span><span class="d">The corrugating medium: the wave between the liners that gives board its rigidity.</span>
+          <span class="thumb"><img src="assets/images/photos/corrugated-roll-640.webp" srcset="assets/images/photos/corrugated-roll-640.webp 640w, assets/images/photos/corrugated-roll-1080.webp 1080w, assets/images/photos/corrugated-roll-1280.webp 1280w" sizes="(max-width: 959px) 92vw, 1px" width="1280" height="853" alt="" decoding="async" loading="lazy"></span></a>
+        </li>
+        <li class="sc-item" data-i="4" data-cap="Board">
+          <a href="products.html#packaging-board"><span class="num">05</span><span class="t">Packaging board &amp; paperboard</span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span><span class="d">Folding boxboard, coated, solid and grey board for cartons, rigid boxes, tubes and partitions.</span>
+          <span class="thumb"><img src="assets/images/photos/board-sheets-stack-640.webp" srcset="assets/images/photos/board-sheets-stack-640.webp 640w, assets/images/photos/board-sheets-stack-1080.webp 1080w, assets/images/photos/board-sheets-stack-1600.webp 1600w" sizes="(max-width: 959px) 92vw, 1px" width="1600" height="1067" alt="" decoding="async" loading="lazy"></span></a>
+        </li>
+        <li class="sc-item" data-i="5" data-cap="Materials">
+          <a href="products.html#carton-materials"><span class="num">06</span><span class="t">Carton &amp; corrugated materials</span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span><span class="d">Liner and fluting matched to the board construction and carton style you produce.</span>
+          <span class="thumb"><img src="assets/images/photos/forklift-board-warehouse-640.webp" srcset="assets/images/photos/forklift-board-warehouse-640.webp 640w, assets/images/photos/forklift-board-warehouse-1080.webp 1080w, assets/images/photos/forklift-board-warehouse-1600.webp 1600w" sizes="(max-width: 959px) 92vw, 1px" width="1600" height="2844" alt="" decoding="async" loading="lazy"></span></a>
+        </li>
+        </ol>
+        <div class="btn-row mt-m" data-reveal><a class="btn" href="products.html">Full product catalogue <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="btn btn--ghost" href="contact.html#quote">Enquire about a grade</a></div>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- ============ SUPPLY CHAIN ============ -->
-<section class="section dark" aria-labelledby="chain-title">
-  <div class="wrap">
-    <div class="section-head section-head--split">
-      <div><p class="label" data-reveal>Where we fit</p><h2 id="chain-title" class="mt-s" data-reveal>Between the mill and <em>the production line.</em></h2></div>
-      <p class="lead" data-reveal style="--d:100">Paper moves through several hands before it becomes a box on a shelf. Lonar works at the trading link: matching what mills and suppliers produce with what converters and manufacturers need.</p>
+<section class="section dark grain" aria-labelledby="anat-title">
+  <div class="wrap anatomy">
+    <div>
+      <p class="label" data-reveal>Inside a box</p>
+      <h2 id="anat-title" class="mt-s" data-split>Three layers.<br><em>Three grades we supply.</em></h2>
+      <p class="lead mt-s" data-reveal>Almost every shipping carton is made of corrugated board: two liners with a fluted wave between them. Choose a layer to see which grades go where.</p>
+      <div class="layer-btns" data-reveal role="group" aria-label="Board layers">
+        <button class="layer-btn" type="button" data-target="top" aria-pressed="false"><span class="sw" aria-hidden="true"></span><strong>Outer liner</strong><span>Kraftliner for strength, or White Top Testliner for a printable face.</span></button>
+        <button class="layer-btn" type="button" data-target="flute" aria-pressed="false"><span class="sw" aria-hidden="true"></span><strong>Fluting</strong><span>The corrugating medium that gives board its thickness and crush resistance.</span></button>
+        <button class="layer-btn" type="button" data-target="bottom" aria-pressed="false"><span class="sw" aria-hidden="true"></span><strong>Inner liner</strong><span>Testliner or kraftliner, chosen for the performance the box needs.</span></button>
+      </div>
     </div>
-    <ol class="chain">
-      <li data-reveal><span class="k">01 · Source</span><h3>Paper mills &amp; suppliers</h3><p>Produce liner, fluting and board grades in parent reels and sheets.</p></li>
-      <li class="is-lonar" data-reveal style="--d:100"><span class="k">02 · Trade</span><h3>Lonar</h3><p>Sources the right grade, agrees specification and terms, and coordinates supply.</p></li>
-      <li data-reveal style="--d:200"><span class="k">03 · Convert</span><h3>Converters &amp; corrugators</h3><p>Combine liner and fluting into board, or slit and sheet reels.</p></li>
-      <li data-reveal style="--d:300"><span class="k">04 · Make</span><h3>Carton makers &amp; printers</h3><p>Print, cut, crease and glue board into cartons and packaging.</p></li>
-      <li data-reveal style="--d:400"><span class="k">05 · Use</span><h3>Brands &amp; producers</h3><p>Pack, store and ship their goods to market.</p></li>
-    </ol>
+    <figure class="board-fig" data-reveal="fade">
+      <svg class="board-svg" viewBox="0 0 820 370" role="img" aria-labelledby="board-t board-d">
+  <title id="board-t">Cross-section of single-wall corrugated board</title>
+  <desc id="board-d">An outer liner on top, a wave of fluting in the middle, and an inner liner underneath.</desc>
+  <rect class="liner liner--bot" data-layer="bottom" x="30" y="300" width="510" height="24"/>
+  <path class="flutes" data-layer="flute" pathLength="1" d="M30 194.0 Q51.0 -18.0 72.0 194.0 T114.0 194.0 T156.0 194.0 T198.0 194.0 T240.0 194.0 T282.0 194.0 T324.0 194.0 T366.0 194.0 T408.0 194.0 T450.0 194.0 T492.0 194.0 T534.0 194.0 T576.0 194.0"/>
+  <rect class="liner liner--top" data-layer="top" x="30" y="64" width="510" height="24"/>
+  <g class="lbl" data-layer="top"><line x1="520" y1="76" x2="600" y2="40"/><circle cx="520" cy="76" r="4"/><line x1="600" y1="40" x2="800" y2="40"/><text x="604" y="30">Outer liner</text></g>
+  <g class="lbl" data-layer="flute"><line x1="492" y1="194.0" x2="600" y2="194.0"/><circle cx="492" cy="194.0" r="3.5"/><line x1="600" y1="194.0" x2="800" y2="194.0"/><text x="604" y="184.0">Fluting</text></g>
+  <g class="lbl" data-layer="bottom"><line x1="520" y1="312" x2="600" y2="350"/><circle cx="520" cy="312" r="4"/><line x1="600" y1="350" x2="800" y2="350"/><text x="604" y="340">Inner liner</text></g>
+</svg>
+      <figcaption class="board-cap">Single-wall board shown. Double- and triple-wall board add further fluting and liner layers.</figcaption>
+    </figure>
   </div>
 </section>
 
-<!-- ============ INDUSTRIES ============ -->
-<section class="section" aria-labelledby="ind-title">
-  <div class="wrap">
-    <div class="section-head section-head--split">
-      <div><p class="label" data-reveal>Industries we serve</p><h2 id="ind-title" class="mt-s" data-reveal>Built around paper and packaging.</h2></div>
-      <p class="lead" data-reveal style="--d:100">Our customers turn paper and board into finished products. We understand the materials their machines run on.</p>
-    </div>
-    <div class="tiles">
-      <a class="tile" href="industries.html#corrugated" data-reveal><img src="assets/images/photos/corrugated-board-edges-1080.webp" srcset="assets/images/photos/corrugated-board-edges-640.webp 640w, assets/images/photos/corrugated-board-edges-1080.webp 1080w, assets/images/photos/corrugated-board-edges-1600.webp 1600w" sizes="(min-width: 1024px) 50vw, (min-width: 640px) 50vw, 100vw" width="1600" height="1060" alt="Edges of corrugated board showing the fluted layer" decoding="async" loading="lazy"><span class="in"><span class="k">Industry</span><h3>Corrugated packaging</h3><p>Liner and fluting reels for single-, double- and triple-wall board.</p></span></a>
-      <a class="tile" href="industries.html#cartons" data-reveal style="--d:80"><img src="assets/images/photos/packaging-worker-board-1080.webp" srcset="assets/images/photos/packaging-worker-board-640.webp 640w, assets/images/photos/packaging-worker-board-1080.webp 1080w, assets/images/photos/packaging-worker-board-1600.webp 1600w" sizes="(min-width: 1024px) 50vw, (min-width: 640px) 50vw, 100vw" width="1600" height="1067" alt="Worker handling board in a packaging plant" decoding="async" loading="lazy"><span class="in"><span class="k">Industry</span><h3>Carton manufacturing</h3><p>Board and liners for printed and plain cartons.</p></span></a>
-      <a class="tile" href="industries.html#converting" data-reveal><img src="assets/images/photos/paper-reel-machine-1080.webp" srcset="assets/images/photos/paper-reel-machine-640.webp 640w, assets/images/photos/paper-reel-machine-1080.webp 1080w, assets/images/photos/paper-reel-machine-1280.webp 1280w" sizes="(min-width: 1024px) 34vw, (min-width: 640px) 50vw, 100vw" width="1280" height="960" alt="Paper reel mounted on a converting machine" decoding="async" loading="lazy"><span class="in"><span class="k">Industry</span><h3>Paper converting</h3><p>Parent reels for slitting, sheeting and laminating.</p></span></a>
-      <a class="tile" href="industries.html#printing" data-reveal style="--d:80"><img src="assets/images/photos/printing-press-sheets-1080.webp" srcset="assets/images/photos/printing-press-sheets-640.webp 640w, assets/images/photos/printing-press-sheets-1080.webp 1080w, assets/images/photos/printing-press-sheets-1600.webp 1600w, assets/images/photos/printing-press-sheets-2400.webp 2400w" sizes="(min-width: 1024px) 34vw, (min-width: 640px) 50vw, 100vw" width="2400" height="1800" alt="Printed sheets running through a printing press" decoding="async" loading="lazy"><span class="in"><span class="k">Industry</span><h3>Printing</h3><p>Printable white-top and board surfaces.</p></span></a>
-      <a class="tile" href="industries.html#packaging" data-reveal style="--d:160"><img src="assets/images/photos/paper-tubes-stack-1080.webp" srcset="assets/images/photos/paper-tubes-stack-640.webp 640w, assets/images/photos/paper-tubes-stack-1080.webp 1080w, assets/images/photos/paper-tubes-stack-1600.webp 1600w" sizes="(min-width: 1024px) 34vw, (min-width: 640px) 50vw, 100vw" width="1600" height="1200" alt="Stacked paper tubes and cores" decoding="async" loading="lazy"><span class="in"><span class="k">Industry</span><h3>Packaging production</h3><p>Paperboard for tubes, cores, partitions and rigid boxes.</p></span></a>
+<!-- ============ SUPPLY CHAIN (pinned scroll story) ============ -->
+<section class="chain-sec" aria-labelledby="chain-title">
+  <div class="chain-pin">
+    <div class="chain-bg" aria-hidden="true"><img class="on" src="assets/images/photos/paper-reels-warehouse-1080.webp" srcset="assets/images/photos/paper-reels-warehouse-640.webp 640w, assets/images/photos/paper-reels-warehouse-1080.webp 1080w, assets/images/photos/paper-reels-warehouse-1280.webp 1280w" sizes="100vw" width="1280" height="853" alt="" decoding="async" loading="lazy"><img src="assets/images/photos/container-port-1080.webp" srcset="assets/images/photos/container-port-640.webp 640w, assets/images/photos/container-port-1080.webp 1080w, assets/images/photos/container-port-1600.webp 1600w, assets/images/photos/container-port-2400.webp 2400w" sizes="100vw" width="2400" height="1800" alt="" decoding="async" loading="lazy"><img src="assets/images/photos/paper-reel-machine-1080.webp" srcset="assets/images/photos/paper-reel-machine-640.webp 640w, assets/images/photos/paper-reel-machine-1080.webp 1080w, assets/images/photos/paper-reel-machine-1280.webp 1280w" sizes="100vw" width="1280" height="960" alt="" decoding="async" loading="lazy"><img src="assets/images/photos/printing-press-sheets-1080.webp" srcset="assets/images/photos/printing-press-sheets-640.webp 640w, assets/images/photos/printing-press-sheets-1080.webp 1080w, assets/images/photos/printing-press-sheets-1600.webp 1600w, assets/images/photos/printing-press-sheets-2400.webp 2400w" sizes="100vw" width="2400" height="1800" alt="" decoding="async" loading="lazy"><img src="assets/images/photos/packaging-worker-board-1080.webp" srcset="assets/images/photos/packaging-worker-board-640.webp 640w, assets/images/photos/packaging-worker-board-1080.webp 1080w, assets/images/photos/packaging-worker-board-1600.webp 1600w" sizes="100vw" width="1600" height="1067" alt="" decoding="async" loading="lazy"></div>
+    <div class="wrap chain-inner">
+      <div class="chain-head">
+        <p class="label" style="color:var(--gold-light)">Where we fit</p>
+        <h2 id="chain-title" data-split style="color:var(--on-dark)">Between the mill and<br><em style="color:var(--gold-light)">the production line.</em></h2>
+        <p class="lead" style="color:var(--on-dark-muted)">Paper passes through several hands before it becomes a box on a shelf. Lonar works at the trading link: matching what mills and suppliers produce with what converters and manufacturers need.</p>
+      </div>
+      <div class="chain-progress" aria-hidden="true"><b class="cp-n">01</b>/ 05</div>
+      <span class="chain-big" aria-hidden="true">01</span>
+      <div class="chain-track">
+        <div class="chain-line" aria-hidden="true"><i></i><b></b></div>
+        <ol class="chain-stages">
+          <li class="chain-stage on" data-i="0"><span class="k">01 · Source</span><h3>Paper mills &amp; suppliers</h3><p>Produce liner, fluting and board grades in parent reels and sheets.</p></li>
+          <li class="chain-stage is-lonar" data-i="1"><span class="k">02 · Trade</span><h3>Lonar</h3><p>Sources the right grade, agrees specification and terms in writing, and coordinates supply between mill and buyer.</p><span class="badge">The trading link</span></li>
+          <li class="chain-stage" data-i="2"><span class="k">03 · Convert</span><h3>Converters &amp; corrugators</h3><p>Combine liner and fluting into corrugated board, or slit and sheet reels.</p></li>
+          <li class="chain-stage" data-i="3"><span class="k">04 · Make</span><h3>Carton makers &amp; printers</h3><p>Print, cut, crease and glue board into cartons and packaging.</p></li>
+          <li class="chain-stage" data-i="4"><span class="k">05 · Use</span><h3>Brands &amp; producers</h3><p>Pack, store and ship their goods to market in that packaging.</p></li>
+        </ol>
+      </div>
     </div>
   </div>
+</section>
+
+<!-- ============ INDUSTRIES (gallery) ============ -->
+<section class="section" aria-labelledby="ind-title" style="overflow:hidden">
+  <div class="wrap gallery-head">
+    <div><p class="label" data-reveal>Industries we serve</p><h2 id="ind-title" class="mt-s" data-split>Built around paper<br>and packaging.</h2></div>
+    <div class="gal-ctrl" data-reveal>
+      <button class="prev" type="button" aria-label="Previous industries" aria-controls="ind-gallery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+      <button class="next" type="button" aria-label="Next industries" aria-controls="ind-gallery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+  <div class="gallery" id="ind-gallery" tabindex="0" aria-label="Industries, scroll sideways" data-reveal="fade">
+      <a class="g-card" href="industries.html#corrugated"><img src="assets/images/photos/corrugated-board-edges-1080.webp" srcset="assets/images/photos/corrugated-board-edges-640.webp 640w, assets/images/photos/corrugated-board-edges-1080.webp 1080w, assets/images/photos/corrugated-board-edges-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, 80vw" width="1600" height="1060" alt="Edges of corrugated board showing the fluted layer" decoding="async" loading="lazy"><span class="n">01</span><span class="in"><h3>Corrugated packaging</h3><p>Liner and fluting reels for single-, double- and triple-wall board.</p><span class="go">Explore <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span></a>
+      <a class="g-card" href="industries.html#cartons"><img src="assets/images/photos/packaging-worker-board-1080.webp" srcset="assets/images/photos/packaging-worker-board-640.webp 640w, assets/images/photos/packaging-worker-board-1080.webp 1080w, assets/images/photos/packaging-worker-board-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, 80vw" width="1600" height="1067" alt="Worker handling board in a packaging plant" decoding="async" loading="lazy"><span class="n">02</span><span class="in"><h3>Carton manufacturing</h3><p>Packaging board and liners for printed and plain cartons.</p><span class="go">Explore <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span></a>
+      <a class="g-card" href="industries.html#converting"><img src="assets/images/photos/paper-reel-machine-1080.webp" srcset="assets/images/photos/paper-reel-machine-640.webp 640w, assets/images/photos/paper-reel-machine-1080.webp 1080w, assets/images/photos/paper-reel-machine-1280.webp 1280w" sizes="(min-width: 1024px) 30vw, 80vw" width="1280" height="960" alt="Paper reel mounted on a converting machine" decoding="async" loading="lazy"><span class="n">03</span><span class="in"><h3>Paper converting</h3><p>Parent reels in the grades and widths your lines are set up for.</p><span class="go">Explore <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span></a>
+      <a class="g-card" href="industries.html#printing"><img src="assets/images/photos/printing-press-sheets-1080.webp" srcset="assets/images/photos/printing-press-sheets-640.webp 640w, assets/images/photos/printing-press-sheets-1080.webp 1080w, assets/images/photos/printing-press-sheets-1600.webp 1600w, assets/images/photos/printing-press-sheets-2400.webp 2400w" sizes="(min-width: 1024px) 30vw, 80vw" width="2400" height="1800" alt="Printed sheets running through a printing press" decoding="async" loading="lazy"><span class="n">04</span><span class="in"><h3>Printing</h3><p>Bright white-top and coated board surfaces that print cleanly.</p><span class="go">Explore <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span></a>
+      <a class="g-card" href="industries.html#packaging"><img src="assets/images/photos/paper-tubes-stack-1080.webp" srcset="assets/images/photos/paper-tubes-stack-640.webp 640w, assets/images/photos/paper-tubes-stack-1080.webp 1080w, assets/images/photos/paper-tubes-stack-1600.webp 1600w" sizes="(min-width: 1024px) 30vw, 80vw" width="1600" height="1200" alt="Stacked paper tubes and cores" decoding="async" loading="lazy"><span class="n">05</span><span class="in"><h3>Packaging production</h3><p>Paperboard for tubes, cores, partitions and rigid boxes.</p><span class="go">Explore <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span></a>
+  </div>
+  <div class="wrap"><div class="gal-progress" aria-hidden="true"><i></i></div></div>
 </section>
 
 <!-- ============ HOW WE WORK ============ -->
 <section class="section white" aria-labelledby="how-title">
-  <div class="wrap steps-wrap">
-    <div class="sticky">
-      <p class="label" data-reveal>How Lonar works</p>
-      <h2 id="how-title" class="mt-s" data-reveal>From requirement to <em>confirmed supply.</em></h2>
-      <p class="lead mt-s" data-reveal>A straightforward, written process, so you know exactly what you are buying before you commit.</p>
-      <div class="btn-row mt-m" data-reveal><a class="btn" href="contact.html#quote">Start a request <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <div><p class="label" data-reveal>How Lonar works</p><h2 id="how-title" class="mt-s" data-split>From requirement<br>to <em>confirmed supply.</em></h2></div>
+      <p class="lead" data-reveal>A straightforward, written process, so you know exactly what you are buying before you commit.</p>
     </div>
-    <ol class="steps">
-      <li data-reveal><h3>Tell us your requirement</h3><p>The grade, basis weight (GSM), reel width or sheet size, quantity and delivery location you need.</p></li>
-      <li data-reveal><h3>We source and match</h3><p>We identify suitable material from our supply sources and check it against your specification and application.</p></li>
-      <li data-reveal><h3>You receive a written quotation</h3><p>Grade, specification, quantity, price, delivery terms and timing are confirmed in writing before any order.</p></li>
-      <li data-reveal><h3>We coordinate the order</h3><p>Once you confirm, we coordinate the order with the supplier through to delivery on the agreed terms, and keep you informed.</p></li>
+    <ol class="process">
+      <li data-reveal><span class="tick" aria-hidden="true"></span><h3>Tell us your requirement</h3><p>The grade, basis weight (GSM), reel width or sheet size, quantity and delivery location.</p></li>
+      <li data-reveal style="--d:120"><span class="tick" aria-hidden="true"></span><h3>We source and match</h3><p>We identify suitable material and check it against your specification and application.</p></li>
+      <li data-reveal style="--d:240"><span class="tick" aria-hidden="true"></span><h3>You receive a written quotation</h3><p>Grade, specification, quantity, price, delivery terms and timing, confirmed in writing.</p></li>
+      <li data-reveal style="--d:360"><span class="tick" aria-hidden="true"></span><h3>We coordinate the order</h3><p>Once you confirm, we coordinate with the supplier through to delivery on the agreed terms.</p></li>
     </ol>
+    <div class="btn-row mt-l" data-reveal><a class="btn btn--gold" href="contact.html#quote">Discuss your requirements <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>
   </div>
 </section>
 
 <!-- ============ WHY LONAR ============ -->
-<section class="section" aria-labelledby="why-title">
+<section class="section dark why grain" aria-labelledby="why-title">
+  <img class="reel-bg" src="assets/images/reel.svg" alt="" aria-hidden="true" width="1000" height="1000" loading="lazy">
   <div class="wrap">
-    <div class="section-head">
-      <p class="label" data-reveal>Why work with Lonar</p>
-      <h2 id="why-title" data-reveal>A focused partner for paper buyers.</h2>
+    <div class="section-head section-head--split">
+      <div><p class="label" data-reveal>Why work with Lonar</p><h2 id="why-title" class="mt-s" data-split>A focused partner<br>for <em>paper buyers.</em></h2></div>
+      <p class="lead" data-reveal>No inflated claims. Just the way we intend to work with every customer.</p>
     </div>
     <div class="principles">
-      <div data-reveal><svg class="ic" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="4"/></svg><h3>Specialist focus</h3><p>Paper and packaging materials are our core business, not one line among hundreds. That focus shapes how we source and advise.</p></div>
-      <div data-reveal style="--d:80"><svg class="ic" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 8h20M6 16h20M6 24h12"/></svg><h3>Specification-led</h3><p>We work from your grade, GSM and size requirements, and confirm them in writing before you commit.</p></div>
-      <div data-reveal style="--d:160"><svg class="ic" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 4h12l6 6v18H8z"/><path d="M20 4v6h6M12 17h10M12 22h10"/></svg><h3>Clear quotations</h3><p>Price, quantity, delivery terms and timing set out plainly for each order. No hidden extras.</p></div>
-      <div data-reveal><svg class="ic" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 22l8-8 6 6 10-10"/><path d="M22 10h6v6"/></svg><h3>Commercial flexibility</h3><p>Orders shaped around your production needs, whether a one-off requirement or recurring supply.</p></div>
-      <div data-reveal style="--d:80"><svg class="ic" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M10 16l4 4 8-8"/><circle cx="16" cy="16" r="12"/></svg><h3>Integrity</h3><p>Honest, transparent dealings with customers and suppliers, guided by our core values.</p></div>
-      <div data-reveal style="--d:160"><svg class="ic" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="11" cy="16" r="6"/><circle cx="21" cy="16" r="6"/></svg><h3>Long-term relationships</h3><p>We aim to be a dependable, repeat partner for the businesses we supply.</p></div>
+      <div data-reveal><span class="num">01</span><h3>Specialist focus</h3><p>Paper and packaging materials are our core business, not one line among hundreds.</p></div>
+      <div data-reveal style="--d:80"><span class="num">02</span><h3>Specification-led</h3><p>We work from your grade, GSM and size requirements, and confirm them in writing.</p></div>
+      <div data-reveal><span class="num">03</span><h3>Clear quotations</h3><p>Price, quantity, delivery terms and timing set out plainly for each order.</p></div>
+      <div data-reveal style="--d:80"><span class="num">04</span><h3>Commercial flexibility</h3><p>Orders shaped around your production, whether one-off or recurring.</p></div>
+      <div data-reveal><span class="num">05</span><h3>Integrity</h3><p>Honest, transparent dealings with customers and suppliers, guided by our core values.</p></div>
+      <div data-reveal style="--d:80"><span class="num">06</span><h3>Long-term relationships</h3><p>We aim to be a dependable, repeat partner for the businesses we supply.</p></div>
     </div>
   </div>
 </section>
@@ -227,7 +273,7 @@
 <section class="section--tight" aria-labelledby="agri-title">
   <div class="wrap">
     <div class="agri-band" data-reveal>
-      <div class="art"><svg viewBox="0 0 180 180" width="140" height="140" aria-hidden="true" focusable="false" style="width:72%;height:auto"><g fill="none" stroke="#7E5C1E" stroke-width="1.3"><rect x="45.3" y="18" width="11" height="12" rx="5"/><rect x="55.1" y="18" width="11" height="12" rx="5"/><rect x="64.9" y="18" width="11" height="12" rx="5"/><rect x="74.7" y="18" width="11" height="12" rx="5"/><rect x="84.5" y="18" width="11" height="12" rx="5"/><rect x="94.3" y="18" width="11" height="12" rx="5"/><rect x="46.5" y="33" width="11" height="12" rx="5"/><rect x="57.4" y="33" width="11" height="12" rx="5"/><rect x="68.2" y="33" width="11" height="12" rx="5"/><rect x="79.1" y="33" width="11" height="12" rx="5"/><rect x="89.9" y="33" width="11" height="12" rx="5"/><rect x="36.9" y="48" width="11" height="12" rx="5"/><rect x="48.8" y="48" width="11" height="12" rx="5"/><rect x="60.7" y="48" width="11" height="12" rx="5"/><rect x="72.6" y="48" width="11" height="12" rx="5"/><rect x="84.5" y="48" width="11" height="12" rx="5"/><rect x="96.4" y="48" width="11" height="12" rx="5"/><rect x="39.2" y="63" width="11" height="12" rx="5"/><rect x="52.1" y="63" width="11" height="12" rx="5"/><rect x="65.1" y="63" width="11" height="12" rx="5"/><rect x="78.0" y="63" width="11" height="12" rx="5"/><rect x="91.0" y="63" width="11" height="12" rx="5"/><rect x="28.5" y="78" width="11" height="12" rx="5"/><rect x="42.5" y="78" width="11" height="12" rx="5"/><rect x="56.5" y="78" width="11" height="12" rx="5"/><rect x="70.5" y="78" width="11" height="12" rx="5"/><rect x="84.5" y="78" width="11" height="12" rx="5"/><rect x="98.5" y="78" width="11" height="12" rx="5"/><rect x="39.2" y="93" width="11" height="12" rx="5"/><rect x="52.1" y="93" width="11" height="12" rx="5"/><rect x="65.1" y="93" width="11" height="12" rx="5"/><rect x="78.0" y="93" width="11" height="12" rx="5"/><rect x="91.0" y="93" width="11" height="12" rx="5"/><rect x="36.9" y="108" width="11" height="12" rx="5"/><rect x="48.8" y="108" width="11" height="12" rx="5"/><rect x="60.7" y="108" width="11" height="12" rx="5"/><rect x="72.6" y="108" width="11" height="12" rx="5"/><rect x="84.5" y="108" width="11" height="12" rx="5"/><rect x="96.4" y="108" width="11" height="12" rx="5"/><rect x="46.5" y="123" width="11" height="12" rx="5"/><rect x="57.4" y="123" width="11" height="12" rx="5"/><rect x="68.2" y="123" width="11" height="12" rx="5"/><rect x="79.1" y="123" width="11" height="12" rx="5"/><rect x="89.9" y="123" width="11" height="12" rx="5"/><rect x="45.3" y="138" width="11" height="12" rx="5"/><rect x="55.1" y="138" width="11" height="12" rx="5"/><rect x="64.9" y="138" width="11" height="12" rx="5"/><rect x="74.7" y="138" width="11" height="12" rx="5"/><rect x="84.5" y="138" width="11" height="12" rx="5"/><rect x="94.3" y="138" width="11" height="12" rx="5"/></g><path d="M90 160c-30-6-52-30-58-62M90 160c30-6 52-30 58-62" fill="none" stroke="#0A3D20" stroke-width="1.6"/><path d="M90 172V160" stroke="#0A3D20" stroke-width="1.6"/></svg></div>
+      <div class="art"><svg viewBox="0 0 180 180" width="96" height="96" aria-hidden="true" focusable="false" style="width:72%;height:auto"><g fill="none" stroke="#7E5C1E" stroke-width="1.3"><rect x="45.3" y="18" width="11" height="12" rx="5"/><rect x="55.1" y="18" width="11" height="12" rx="5"/><rect x="64.9" y="18" width="11" height="12" rx="5"/><rect x="74.7" y="18" width="11" height="12" rx="5"/><rect x="84.5" y="18" width="11" height="12" rx="5"/><rect x="94.3" y="18" width="11" height="12" rx="5"/><rect x="46.5" y="33" width="11" height="12" rx="5"/><rect x="57.4" y="33" width="11" height="12" rx="5"/><rect x="68.2" y="33" width="11" height="12" rx="5"/><rect x="79.1" y="33" width="11" height="12" rx="5"/><rect x="89.9" y="33" width="11" height="12" rx="5"/><rect x="36.9" y="48" width="11" height="12" rx="5"/><rect x="48.8" y="48" width="11" height="12" rx="5"/><rect x="60.7" y="48" width="11" height="12" rx="5"/><rect x="72.6" y="48" width="11" height="12" rx="5"/><rect x="84.5" y="48" width="11" height="12" rx="5"/><rect x="96.4" y="48" width="11" height="12" rx="5"/><rect x="39.2" y="63" width="11" height="12" rx="5"/><rect x="52.1" y="63" width="11" height="12" rx="5"/><rect x="65.1" y="63" width="11" height="12" rx="5"/><rect x="78.0" y="63" width="11" height="12" rx="5"/><rect x="91.0" y="63" width="11" height="12" rx="5"/><rect x="28.5" y="78" width="11" height="12" rx="5"/><rect x="42.5" y="78" width="11" height="12" rx="5"/><rect x="56.5" y="78" width="11" height="12" rx="5"/><rect x="70.5" y="78" width="11" height="12" rx="5"/><rect x="84.5" y="78" width="11" height="12" rx="5"/><rect x="98.5" y="78" width="11" height="12" rx="5"/><rect x="39.2" y="93" width="11" height="12" rx="5"/><rect x="52.1" y="93" width="11" height="12" rx="5"/><rect x="65.1" y="93" width="11" height="12" rx="5"/><rect x="78.0" y="93" width="11" height="12" rx="5"/><rect x="91.0" y="93" width="11" height="12" rx="5"/><rect x="36.9" y="108" width="11" height="12" rx="5"/><rect x="48.8" y="108" width="11" height="12" rx="5"/><rect x="60.7" y="108" width="11" height="12" rx="5"/><rect x="72.6" y="108" width="11" height="12" rx="5"/><rect x="84.5" y="108" width="11" height="12" rx="5"/><rect x="96.4" y="108" width="11" height="12" rx="5"/><rect x="46.5" y="123" width="11" height="12" rx="5"/><rect x="57.4" y="123" width="11" height="12" rx="5"/><rect x="68.2" y="123" width="11" height="12" rx="5"/><rect x="79.1" y="123" width="11" height="12" rx="5"/><rect x="89.9" y="123" width="11" height="12" rx="5"/><rect x="45.3" y="138" width="11" height="12" rx="5"/><rect x="55.1" y="138" width="11" height="12" rx="5"/><rect x="64.9" y="138" width="11" height="12" rx="5"/><rect x="74.7" y="138" width="11" height="12" rx="5"/><rect x="84.5" y="138" width="11" height="12" rx="5"/><rect x="94.3" y="138" width="11" height="12" rx="5"/></g><path d="M90 160c-30-6-52-30-58-62M90 160c30-6 52-30 58-62" fill="none" stroke="#0A3D20" stroke-width="1.6"/><path d="M90 172V160" stroke="#0A3D20" stroke-width="1.6"/></svg></div>
       <div class="copy">
         <p class="label">Secondary activity</p>
         <h2 id="agri-title">Agricultural commodities</h2>
@@ -238,17 +284,21 @@
   </div>
 </section>
 
-<section class="cta dark" aria-labelledby="cta-title">
-  <svg class="flute flute-bg" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M0 45.0 Q 15.0 23.0 30.0 45.0 Q 45.0 67.0 60.0 45.0 Q 75.0 23.0 90.0 45.0 Q 105.0 67.0 120.0 45.0 Q 135.0 23.0 150.0 45.0 Q 165.0 67.0 180.0 45.0 Q 195.0 23.0 210.0 45.0 Q 225.0 67.0 240.0 45.0 Q 255.0 23.0 270.0 45.0 Q 285.0 67.0 300.0 45.0 Q 315.0 23.0 330.0 45.0 Q 345.0 67.0 360.0 45.0 Q 375.0 23.0 390.0 45.0 Q 405.0 67.0 420.0 45.0 Q 435.0 23.0 450.0 45.0 Q 465.0 67.0 480.0 45.0 Q 495.0 23.0 510.0 45.0 Q 525.0 67.0 540.0 45.0 Q 555.0 23.0 570.0 45.0 Q 585.0 67.0 600.0 45.0 Q 615.0 23.0 630.0 45.0 Q 645.0 67.0 660.0 45.0 Q 675.0 23.0 690.0 45.0 Q 705.0 67.0 720.0 45.0 Q 735.0 23.0 750.0 45.0 Q 765.0 67.0 780.0 45.0 Q 795.0 23.0 810.0 45.0 Q 825.0 67.0 840.0 45.0 Q 855.0 23.0 870.0 45.0 Q 885.0 67.0 900.0 45.0 Q 915.0 23.0 930.0 45.0 Q 945.0 67.0 960.0 45.0 Q 975.0 23.0 990.0 45.0 Q 1005.0 67.0 1020.0 45.0 Q 1035.0 23.0 1050.0 45.0 Q 1065.0 67.0 1080.0 45.0 Q 1095.0 23.0 1110.0 45.0 Q 1125.0 67.0 1140.0 45.0 Q 1155.0 23.0 1170.0 45.0 Q 1185.0 67.0 1200.0 45.0"/></svg>
-  <div class="wrap">
-    <div data-reveal>
-      <p class="label">Request a Quote</p>
-      <h2 id="cta-title" class="mt-s">Tell us the grade. <em>We&rsquo;ll source the supply.</em></h2>
-      <p>Share the material, specification and quantity you need. We&rsquo;ll come back with a written quotation confirming grade, price and delivery terms.</p>
+<section class="cta" aria-labelledby="cta-title">
+  <div class="bg parallax" data-parallax="60"><img src="assets/images/photos/paper-sheets-layers-1600.webp" srcset="assets/images/photos/paper-sheets-layers-640.webp 640w, assets/images/photos/paper-sheets-layers-1080.webp 1080w, assets/images/photos/paper-sheets-layers-1600.webp 1600w, assets/images/photos/paper-sheets-layers-2400.webp 2400w" sizes="100vw" width="2400" height="1600" alt="" decoding="async" loading="lazy"></div>
+  <img class="reel-bg" src="assets/images/reel.svg" alt="" aria-hidden="true" width="1000" height="1000" loading="lazy">
+  <div class="wrap cta-in">
+    <div>
+      <p class="label" data-reveal style="color:var(--gold-light)">Request a Quote</p>
+      <h2 id="cta-title" class="mt-s" data-split>Tell us the grade. <em>We&rsquo;ll source the supply.</em></h2>
+      <p data-reveal style="--d:200">Share the material, specification and quantity you need. We&rsquo;ll come back with a written quotation confirming grade, price and delivery terms.</p>
     </div>
-    <div class="btn-row" data-reveal style="--d:120">
-      <a class="btn btn--gold" href="contact.html#quote">Request a Quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
-      <a class="btn btn--ghost-light" href="mailto:info@ltc-ltd.net">Email info@ltc-ltd.net</a>
+    <div data-reveal style="--d:300">
+      <div class="btn-row">
+        <a class="btn btn--gold" href="contact.html#quote">Request a Quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn--ghost-light" href="products.html">View products</a>
+      </div>
+      <span class="alt">Or email <a href="mailto:info@ltc-ltd.net">info@ltc-ltd.net</a></span>
     </div>
   </div>
 </section>
@@ -297,7 +347,7 @@
     <ul>
       <li><a href="privacy.html">Privacy policy</a></li>
       <li><a href="terms.html">Terms of use</a></li>
-      <li><a href="sitemap.xml">Sitemap</a></li>
+      <li><a href="sitemap.xml">Sitemap</a></li><li><a class="to-top" href="#main">Back to top <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
     </ul>
   </div>
 </footer>

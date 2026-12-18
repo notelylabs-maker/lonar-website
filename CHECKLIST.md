@@ -11,9 +11,12 @@ Search the files for `[CHECK]` to find where each missing detail goes.
 - [x] **Quote form:** all requested fields, validation, spam protection (hidden honeypot + minimum fill time + Web3Forms server-side filtering), loading, success and error states. Never shows "sent" unless delivery is confirmed.
 - [x] **No invented facts:** no founding date, statistics, testimonials, certifications, partners, warehousing or shipping claims. No prices, GSM or stock levels published.
 
+- [x] **Visual upgrade (Dec 2026):** cinematic full-bleed hero slideshow, paper-reel motif, intro animation, word-by-word statement, live product showcase, interactive corrugated-board diagram, pinned scroll "Between the mill and the production line" story, swipeable industries gallery, photo heroes on inner pages, Products dropdown menu.
+- [x] **Quote form:** conditional fields (GSM and reel/sheet size for paper and board; quality for agricultural commodities), required delivery location, one-request-per-minute limit per browser.
+
 ## Needed before launch
 
-- [ ] **Web3Forms access key** (free): go to web3forms.com with info@ltc-ltd.net, get the key emailed to that inbox, and paste it into `web3formsKey` in `assets/js/main.js`. Until then the form opens the visitor's email app with the enquiry written out.
+- [ ] **Web3Forms access key** (free; Web3Forms also does the server-side checks and spam filtering, since GitHub Pages has no server of its own): go to web3forms.com with info@ltc-ltd.net, get the key emailed to that inbox, and paste it into `web3formsKey` in `assets/js/main.js`. Until then the form opens the visitor's email app with the enquiry written out.
 - [ ] **Verified office location:** "Plot 294, Leventis Close, CBD, Abuja" resolves on Google Maps to Fraser Suites. Confirm whether Lonar's office is inside that building (and which floor/suite), or send the correct address and map coordinates. A map will only be added once verified.
 - [ ] **Domain:** does Lonar own ltc-ltd.net? Then follow DOMAIN-SETUP.md.
 - [ ] **Privacy policy and terms** reviewed by Lonar's legal adviser (items marked "For review" on those pages).
