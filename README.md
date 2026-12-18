@@ -84,7 +84,7 @@ At the top of `assets/css/style.css`:
 
 ## After changing CSS or JavaScript
 
-Pages load `style.css?v=6`, `main.js?v=6` and so on. When you edit a CSS or JS file, use Find in files to change `?v=6` to `?v=7` in every `.html` file, so visitors' browsers fetch the new version instead of a cached old one.
+Pages load `style.css?v=7`, `main.js?v=7` and so on. When you edit a CSS or JS file, use Find in files to change `?v=7` to `?v=7` in every `.html` file, so visitors' browsers fetch the new version instead of a cached old one.
 
 ## Publishing changes
 

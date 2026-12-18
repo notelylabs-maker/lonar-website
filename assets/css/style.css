@@ -1120,3 +1120,7 @@ html.arrive.arrived::after { transform: translate3d(0, -100%, 0); transition: tr
 .offscreen, .offscreen * { animation-play-state: paused !important; }
 
 .cursor { margin: -20px 0 0 26px; transform-origin: 0 50%; }
+
+/* Safety: the arrival wipe clears itself even if scripts load slowly */
+html.arrive:not(.arrived)::after { animation: unwipe .7s var(--ease-io) 1.4s forwards; }
+@keyframes unwipe { to { transform: translate3d(0, -100%, 0); } }
