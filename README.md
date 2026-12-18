@@ -82,6 +82,10 @@ At the top of `assets/css/style.css`:
 - Ivory `#F6F2EA` and white are the light backgrounds.
 - Headings use the **Archivo** font and body text uses **Inter** (both free, open-licence fonts stored in `assets/fonts`). Sizes are in `--fs-*`.
 
+## After changing CSS or JavaScript
+
+Pages load `style.css?v=6`, `main.js?v=6` and so on. When you edit a CSS or JS file, use Find in files to change `?v=6` to `?v=7` in every `.html` file, so visitors' browsers fetch the new version instead of a cached old one.
+
 ## Publishing changes
 
 The site is hosted free on GitHub Pages. After you change files:
