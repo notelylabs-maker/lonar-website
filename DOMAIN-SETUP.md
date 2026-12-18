@@ -47,9 +47,10 @@ Back in **Settings → Pages**, once GitHub shows the domain is working, tick **
       domain (e.g. `https://www.lonartrading.com/`). Use Find in files. It appears in:
       every page's `canonical` and `og:` lines, the structured data, `sitemap.xml` and `robots.txt`.
 - [ ] Update `<lastmod>` dates in `sitemap.xml`.
+- [ ] In `404.html`, change `<base href="/lonar-website/">` to `<base href="/">`.
 - [ ] Fill in everything in `CHECKLIST.md` (email, address, hours…).
-- [ ] **Test the contact form** end to end (WhatsApp, and email if Web3Forms is set up).
-- [ ] **Test on a real phone** (Android and iPhone if possible): menu, links, call and WhatsApp buttons.
+- [ ] **Test the quote form** end to end once the Web3Forms key is in `assets/js/main.js`.
+- [ ] **Test on a real phone** (Android and iPhone if possible): menu, links and the quote form.
 - [ ] Submit the sitemap in **Google Search Console** (free) and create a **Google Business Profile**.
 
 ## Moving the repository to the company's own GitHub account

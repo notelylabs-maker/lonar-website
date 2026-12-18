@@ -32,11 +32,3 @@ Free to use under the Pixabay Content License; attribution not required. Illustr
 | paper-reel-white | https://pixabay.com/photos/327857/ | 1280x960 |
 | paper-reel-machine | https://pixabay.com/photos/279007/ | 1280x960 |
 | corrugated-roll | https://pixabay.com/photos/1388553/ | 1280x853 |
-| cartons-warehouse | https://pixabay.com/photos/700588/ | 1280x853 |
-| tools-spanners | https://pixabay.com/photos/2568596/ | 1280x853 |
-| supplies-shelves | https://pixabay.com/photos/1493804/ | 1280x960 |
-| hotel-room | https://pixabay.com/photos/10508847/ | 1280x852 |
-| hotel-laundry | https://pixabay.com/photos/10515362/ | 1280x714 |
-| construction-site | https://pixabay.com/photos/1407462/ | 1280x948 |
-| rebar-steel | https://pixabay.com/photos/474792/ | 1280x853 |
-| factory-machinery | https://pixabay.com/photos/6752003/ | 1280x853 |

@@ -1,520 +1,354 @@
-/* Lonar Trading Company Limited: site behaviour and motion.
-   Everything animates with transform / opacity / clip-path only, in one
-   requestAnimationFrame loop, and switches off for "reduce motion". */
+/* Lonar Trading Company Limited: site behaviour.
+   Plain JavaScript, no libraries. Motion uses transform / opacity / clip-path
+   only and switches off when the visitor prefers reduced motion. */
 (function () {
   'use strict';
+
+  /* =====================================================================
+     SETTINGS: the only lines most people will ever need to edit
+     ===================================================================== */
+  var CONFIG = {
+    // Where quote requests are delivered.
+    email: 'info@ltc-ltd.net',
+
+    // Web3Forms access key (free at web3forms.com, sent to the inbox above).
+    // While this is empty, the form opens the visitor's email app instead,
+    // with the enquiry written out. It never pretends to have sent anything.
+    // Note: Web3Forms keys are designed to be public; they only allow
+    // sending to the inbox they were created for.
+    web3formsKey: '',
+
+    // Privacy-friendly analytics. Leave provider empty to disable.
+    // Only cookie-free providers are supported, so no consent banner is needed:
+    //   provider: 'plausible', domain: 'www.example.com'
+    //   provider: 'goatcounter', code: 'yourcode'
+    //   provider: 'cloudflare', token: 'your-beacon-token'
+    analytics: { provider: '', domain: '', code: '', token: '' }
+  };
 
   var root = document.documentElement;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
-  if (reduce) root.classList.add('still');
 
-  /* ---------- Settings: edit these two lines when details change ---------- */
-  var EMAIL_TO = 'info@ltc-ltd.net';       // where quote requests go
-  var WEB3FORMS_KEY = '';                  // paste a Web3Forms access key here to send enquiries by email
+  /* ---------- Ready state (lets the hero animate in) ---------- */
+  function ready() { document.body.classList.add('is-ready'); }
+  if (document.fonts && document.fonts.ready) {
+    var t = setTimeout(ready, 500);
+    document.fonts.ready.then(function () { clearTimeout(t); requestAnimationFrame(ready); });
+  } else { ready(); }
+  window.addEventListener('pageshow', function (e) { if (e.persisted) { root.classList.remove('is-leaving'); ready(); } });
 
-  /* ---------- Page curtain: reveal on load, cover on leave ---------- */
-  function ready() { root.classList.add('is-ready'); }
-  var readyTimer = setTimeout(ready, 600);
-  var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-  fontsReady.then(function () { clearTimeout(readyTimer); setTimeout(ready, 120); });
-
-  window.addEventListener('pageshow', function (e) {
-    if (e.persisted) { root.classList.remove('is-leaving'); ready(); }
-  });
-
+  /* ---------- Soft fade between pages ---------- */
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
-    if (!a || reduce) return;
-    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    if (a.target && a.target !== '_self') return;
-    if (a.hasAttribute('download')) return;
+    if (!a || reduce || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if ((a.target && a.target !== '_self') || a.hasAttribute('download')) return;
     var url;
     try { url = new URL(a.href, location.href); } catch (err) { return; }
-    if (url.origin !== location.origin) return;
-    if (url.pathname === location.pathname && url.hash) return; // same-page anchor
-    if (!/\.html?$|\/$/.test(url.pathname)) return;
+    if (url.origin !== location.origin || !/\.html?$|\/$/.test(url.pathname)) return;
+    if (url.pathname === location.pathname) return; // same page (incl. anchors)
     e.preventDefault();
-    closeMenu();
     root.classList.add('is-leaving');
-    setTimeout(function () { location.href = url.href; }, 560);
+    setTimeout(function () { location.href = url.href; }, 260);
   });
 
-  /* ---------- Smooth scrolling (mouse / trackpad only) ---------- */
-  var lenis = null;
-  function initLenis() {
-    if (lenis || reduce || !finePointer || !window.Lenis) return;
-    try {
-      lenis = new window.Lenis({ duration: 1.1, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); }, smoothWheel: true });
-    } catch (err) { lenis = null; }
-  }
-  initLenis();
-  window.addEventListener('load', initLenis);
-
-  // In-page links glide to their target, below the fixed header.
-  $$('a[href^="#"]').forEach(function (a) {
-    a.addEventListener('click', function (e) {
-      var id = a.getAttribute('href');
-      if (id.length < 2) return;
-      var target = document.getElementById(id.slice(1));
-      if (!target) return;
-      e.preventDefault();
-      var offset = -((parseInt(getComputedStyle(root).getPropertyValue('--header-h'), 10) || 76) + 16);
-      if (lenis) lenis.scrollTo(target, { offset: offset });
-      else window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY + offset, behavior: reduce ? 'auto' : 'smooth' });
-      if (history.replaceState) history.replaceState(null, '', id);
-      if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
-      target.focus({ preventScroll: true });
-    });
-  });
-
-  /* ---------- Header + mobile menu ---------- */
+  /* ---------- Header ---------- */
   var header = $('.site-header');
+  var lastY = window.scrollY;
+  function onScrollHeader() {
+    var y = window.scrollY;
+    if (!header) return;
+    header.classList.toggle('is-scrolled', y > 24);
+    var hide = y > 480 && y > lastY + 2 && !document.body.classList.contains('menu-open');
+    var show = y < lastY - 2 || y < 480;
+    if (hide) { header.classList.add('is-hidden'); document.body.classList.add('header-hidden'); }
+    else if (show) { header.classList.remove('is-hidden'); document.body.classList.remove('header-hidden'); }
+    lastY = y;
+  }
+  window.addEventListener('scroll', onScrollHeader, { passive: true });
+  onScrollHeader();
+  // Keep the header visible while keyboard users tab through it.
+  if (header) header.addEventListener('focusin', function () { header.classList.remove('is-hidden'); });
+
+  /* ---------- Mobile menu ---------- */
   var menuBtn = $('.menu-btn');
   var menu = $('#mobile-menu');
-  var hideables = $$('main, .site-footer, .wa-float');
-
-  function openMenu() {
-    root.classList.add('menu-open');
-    if (header) { header.classList.remove('is-hidden'); headerHidden = false; }
-    menuBtn.setAttribute('aria-expanded', 'true');
-    menuBtn.querySelector('.sr-only').textContent = 'Close menu';
-    menu.removeAttribute('aria-hidden');
-    hideables.forEach(function (el) { el.setAttribute('inert', ''); });
-    if (lenis) lenis.stop();
-    document.body.style.overflow = 'hidden';
-    var first = menu.querySelector('a');
-    if (first) setTimeout(function () { first.focus(); }, 300);
-  }
-  function closeMenu() {
-    if (!root.classList.contains('menu-open')) return;
-    root.classList.remove('menu-open');
-    menuBtn.setAttribute('aria-expanded', 'false');
-    menuBtn.querySelector('.sr-only').textContent = 'Open menu';
-    menu.setAttribute('aria-hidden', 'true');
-    hideables.forEach(function (el) { el.removeAttribute('inert'); });
-    if (lenis) lenis.start();
-    document.body.style.overflow = '';
+  var hideOnMenu = $$('main, .site-footer, .skip-link');
+  function setMenu(open) {
+    if (!menuBtn || !menu) return;
+    document.body.classList.toggle('menu-open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    $('.menu-label', menuBtn).textContent = open ? 'Close' : 'Menu';
+    hideOnMenu.forEach(function (el) { if (open) el.setAttribute('inert', ''); else el.removeAttribute('inert'); });
+    if (open) { var first = $('a', menu); if (first) setTimeout(function () { first.focus(); }, 300); }
   }
   if (menuBtn && menu) {
-    menu.setAttribute('aria-hidden', 'true');
-    menuBtn.addEventListener('click', function () {
-      root.classList.contains('menu-open') ? closeMenu() : openMenu();
-    });
+    menuBtn.addEventListener('click', function () { setMenu(!document.body.classList.contains('menu-open')); });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && root.classList.contains('menu-open')) { closeMenu(); menuBtn.focus(); }
-    });
-    window.addEventListener('resize', function () { if (window.innerWidth > 1080) closeMenu(); });
-  }
-
-  /* ---------- Split headings into words ---------- */
-  function splitWords(el, cls, onWord) {
-    var nodes = Array.prototype.slice.call(el.childNodes);
-    nodes.forEach(function (node) {
-      if (node.nodeType === 3) {
-        var parts = node.textContent.split(/(\s+)/);
-        var frag = document.createDocumentFragment();
-        parts.forEach(function (p) {
-          if (!p) return;
-          if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(' ')); return; }
-          onWord(frag, p);
-        });
-        node.parentNode.replaceChild(frag, node);
-      } else if (node.nodeType === 1 && node.tagName !== 'BR') {
-        splitWords(node, cls, onWord);
+      if (!document.body.classList.contains('menu-open')) return;
+      if (e.key === 'Escape') { setMenu(false); menuBtn.focus(); }
+      if (e.key === 'Tab') { // keep focus inside header + menu
+        var f = [menuBtn].concat($$('a, button', menu));
+        var i = f.indexOf(document.activeElement);
+        if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
       }
     });
+    $$('a', menu).forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+    window.addEventListener('resize', function () { if (window.innerWidth >= 1024) setMenu(false); });
   }
+
+  /* ---------- Split headlines into animated lines ---------- */
   $$('[data-split]').forEach(function (el) {
-    var i = 0;
-    splitWords(el, 'w', function (frag, word) {
-      var outer = document.createElement('span'); outer.className = 'w';
-      var inner = document.createElement('span'); inner.textContent = word;
-      inner.style.setProperty('--wi', i++);
-      outer.appendChild(inner); frag.appendChild(outer);
-    });
-  });
-  var scrubs = $$('.scrub').map(function (el) {
-    var words = [];
-    splitWords(el, 'sw', function (frag, word) {
-      var s = document.createElement('span'); s.className = 'sw'; s.textContent = word;
-      words.push(s); frag.appendChild(s);
-    });
-    return { el: el, words: words, lit: -1 };
+    var lines = el.innerHTML.split(/<br\s*\/?>/i);
+    el.innerHTML = lines.map(function (l, i) { return '<span class="ln"><span style="--l:' + i + '">' + l.trim() + '</span></span>'; }).join('');
+    el.classList.add('split');
   });
 
   /* ---------- Reveal on scroll ---------- */
-  var revealEls = $$('[data-reveal], [data-split]');
+  var revealEls = $$('[data-reveal], .split, .flute.draw');
   if ('IntersectionObserver' in window && !reduce) {
-    // Clipped elements are watched through their parent, because a fully
-    // clipped element never reports itself as visible.
-    var watch = new Map();
-    revealEls.forEach(function (el) {
-      var t = el.getAttribute('data-reveal') === 'clip' ? el.parentElement : el;
-      if (!watch.has(t)) watch.set(t, []);
-      watch.get(t).push(el);
-    });
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        (watch.get(en.target) || []).forEach(function (el) { el.classList.add('in'); });
-        io.unobserve(en.target);
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
-    watch.forEach(function (_, t) { io.observe(t); });
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    revealEls.forEach(function (el) { io.observe(el); });
   } else {
     revealEls.forEach(function (el) { el.classList.add('in'); });
   }
 
-  // Stagger children of [data-stagger] groups.
-  $$('[data-stagger]').forEach(function (group) {
-    var step = parseInt(group.getAttribute('data-stagger'), 10) || 90;
-    $$('[data-reveal]', group).forEach(function (el, i) { el.style.setProperty('--d', i * step); });
-  });
-
-  /* ---------- Process steps: active step + meter ---------- */
-  var steps = $$('.step');
-  var meterNum = $('.meter-num span');
-  var meterBar = $('.meter-bar');
-  var stepsList = $('.steps');
-  if (steps.length && 'IntersectionObserver' in window) {
-    var sio = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        steps.forEach(function (s) { s.classList.remove('is-active'); });
-        en.target.classList.add('is-active');
-        var n = steps.indexOf(en.target);
-        if (meterNum) meterNum.textContent = String(n + 1).padStart(2, '0');
-      });
-    }, { rootMargin: '-45% 0px -45% 0px' });
-    steps.forEach(function (s) { sio.observe(s); });
-  }
-
-  /* ---------- Pop-in children get an index for their delay ---------- */
-  $$('[data-pop]').forEach(function (g) {
-    Array.prototype.forEach.call(g.children, function (c, i) { c.style.setProperty('--ci', i); });
-  });
-
-  /* ---------- Footer word: split into letters ---------- */
-  $$('.footer-word').forEach(function (el) {
-    var t = el.textContent.trim(); el.textContent = '';
-    t.split('').forEach(function (ch, i) { var sp = document.createElement('span'); sp.textContent = ch; sp.style.setProperty('--ci', i); el.appendChild(sp); });
-  });
-
-  /* ---------- 3D tilt on cards (mouse / trackpad only) ---------- */
-  if (finePointer && !reduce) {
-    $$('[data-tilt]').forEach(function (card) {
-      var max = (parseFloat(card.getAttribute('data-tilt')) || 7) * 0.5;
-      card.addEventListener('pointermove', function (e) {
-        var r = card.getBoundingClientRect();
-        var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-        var ang = Math.min(1, Math.hypot(x, y) * 2) * max;
-        card.classList.add('tilting');
-        card.style.setProperty('--tilt', (-y).toFixed(3) + ' ' + x.toFixed(3) + ' 0 ' + ang.toFixed(2) + 'deg');
-        card.style.setProperty('--gx', ((x + 0.5) * 100).toFixed(1) + '%');
-        card.style.setProperty('--gy', ((y + 0.5) * 100).toFixed(1) + '%');
-      });
-      card.addEventListener('pointerleave', function () {
-        card.classList.remove('tilting');
-        card.style.setProperty('--tilt', '0 0 1 0deg');
-      });
+  /* ---------- Hero depth (pointer) + parallax (scroll) ---------- */
+  var stack = $('.stack');
+  if (stack && finePointer && !reduce) {
+    var hero = stack.closest('.hero');
+    hero.addEventListener('pointermove', function (e) {
+      var r = hero.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5;
+      var y = (e.clientY - r.top) / r.height - 0.5;
+      stack.style.transform = 'rotateY(' + (x * 7).toFixed(2) + 'deg) rotateX(' + (-y * 5).toFixed(2) + 'deg)';
     });
-
-    /* Buttons drift a little toward the pointer */
-    $$('.btn, .wa-float').forEach(function (b) {
-      b.addEventListener('pointermove', function (e) {
-        var r = b.getBoundingClientRect();
-        b.style.setProperty('--mx', (((e.clientX - r.left) / r.width - 0.5) * 8).toFixed(1) + 'px');
-        b.style.setProperty('--my', (((e.clientY - r.top) / r.height - 0.5) * 6).toFixed(1) + 'px');
-      });
-      b.addEventListener('pointerleave', function () { b.style.setProperty('--mx', '0px'); b.style.setProperty('--my', '0px'); });
-    });
+    hero.addEventListener('pointerleave', function () { stack.style.transform = ''; });
   }
-
-  /* ---------- Hero 3D scene ---------- */
-  var scene = $('.scene');
-  var scenePanels = scene ? $$('.panel', scene) : [];
-  var sceneBox = scene ? scene.parentElement : null;
-  var ptrX = 0, ptrY = 0, rotX = 0, rotY = 0;
-  if (scene && finePointer && !reduce) {
-    window.addEventListener('pointermove', function (e) {
-      ptrX = e.clientX / window.innerWidth - 0.5;
-      ptrY = e.clientY / window.innerHeight - 0.5;
-    }, { passive: true });
-  }
-
-  var zooms = $$('[data-zoom]');
-  var progressBar = $('.progress');
-  var giants = $$('.hero-giant, .page-hero-giant');
-
-  /* ---------- Moving word bands ---------- */
-  var bands = $$('.band').map(function (band) {
-    var track = $('.band-track', band);
-    var item = $('.band-item', band);
-    if (!track || !item) return null;
-    // Repeat the phrase so the band never runs out.
-    for (var k = 0; k < 3; k++) {
-      var c = item.cloneNode(true); c.setAttribute('aria-hidden', 'true'); track.appendChild(c);
-    }
-    return { el: band, track: track, item: item, dir: band.getAttribute('data-dir') === 'right' ? 1 : -1, w: 0 };
-  }).filter(Boolean);
-  function measureBands() { bands.forEach(function (b) { b.w = b.item.getBoundingClientRect().width; }); }
-  measureBands();
-
-  /* ---------- Parallax ---------- */
-  var parallax = $$('[data-parallax]').map(function (el) {
-    return { el: el, speed: parseFloat(el.getAttribute('data-parallax')) || 0.1 };
-  });
-
-  /* ---------- Main animation loop ---------- */
-  var lastY = window.scrollY, vel = 0, headerHidden = false;
-  var floatBtn = $('.wa-float');
-  var vh = window.innerHeight;
-  window.addEventListener('resize', function () { vh = window.innerHeight; measureBands(); }, { passive: true });
-
-  var busy = 120;
-  function wake() { busy = 90; }
-  window.addEventListener('scroll', wake, { passive: true });
-  window.addEventListener('pointermove', wake, { passive: true });
-  window.addEventListener('resize', wake, { passive: true });
-  window.addEventListener('wheel', wake, { passive: true });
-
-  function frame(time) {
-    if (lenis) lenis.raf(time);
-    if (busy <= 0 && !(lenis && lenis.isScrolling)) { requestAnimationFrame(frame); return; }
-    busy--;
-    var y = window.scrollY;
-    var dy = y - lastY;
-    vel += (dy - vel) * 0.12;
-    lastY = y;
-
-    // Header states
-    if (header) {
-      header.classList.toggle('is-scrolled', y > 24);
-      if (!root.classList.contains('menu-open')) {
-        if (dy > 4 && y > 520 && !headerHidden) { header.classList.add('is-hidden'); headerHidden = true; }
-        else if ((dy < -4 || y < 200) && headerHidden) { header.classList.remove('is-hidden'); headerHidden = false; }
-      }
-    }
-    if (floatBtn) floatBtn.classList.toggle('show', y > 500 || reduce);
-    if (progressBar) {
-      var maxY = document.documentElement.scrollHeight - vh;
-      progressBar.style.setProperty('--p', maxY > 0 ? Math.min(1, y / maxY).toFixed(4) : 0);
-    }
-
-    if (!reduce) {
-      // Bands slide only when the visitor scrolls (no constant motion), and lean with scroll speed
-      bands.forEach(function (b) {
-        if (!b.w) return;
-        var r = b.el.getBoundingClientRect();
-        if (r.bottom < -50 || r.top > vh + 50) return;
-        var x = ((y * 0.5) % b.w);
-        var skew = Math.max(-8, Math.min(8, vel * 0.35));
-        b.track.style.transform = 'translate3d(' + (b.dir < 0 ? -x : x - b.w) + 'px,0,0) skewX(' + (-skew * b.dir) + 'deg)';
-      });
-
-      // Parallax
-      parallax.forEach(function (p) {
-        var r = p.el.parentElement.getBoundingClientRect();
+  var para = $$('[data-parallax]');
+  if (para.length && !reduce) {
+    var ticking = false;
+    var update = function () {
+      var vh = window.innerHeight;
+      para.forEach(function (el) {
+        var r = el.getBoundingClientRect();
         if (r.bottom < -100 || r.top > vh + 100) return;
-        var off = (r.top + r.height / 2 - vh / 2) * -p.speed;
-        var room = r.height * 0.045;
-        off = Math.max(-room, Math.min(room, off));
-        p.el.style.translate = '0 ' + off.toFixed(1) + 'px';
+        var p = (r.top + r.height / 2 - vh / 2) / vh; // -1..1 around centre
+        var amt = parseFloat(el.getAttribute('data-parallax')) || 40;
+        var img = el.querySelector('img');
+        if (img) img.style.transform = 'translate3d(0,' + (p * -amt).toFixed(1) + 'px,0) scale(1.12)';
       });
-
-      // Scrub text
-      scrubs.forEach(function (s) {
-        var r = s.el.getBoundingClientRect();
-        var start = vh * 0.88, end = vh * 0.38;
-        var prog = (start - r.top) / (start - end + r.height * 0.6);
-        prog = Math.max(0, Math.min(1, prog));
-        var lit = Math.round(prog * s.words.length);
-        if (lit !== s.lit) {
-          s.words.forEach(function (w, i) { w.classList.toggle('on', i < lit); });
-          s.lit = lit;
-        }
-      });
-
-      // Process meter
-      if (meterBar && stepsList) {
-        var sr = stepsList.getBoundingClientRect();
-        var p = (vh * 0.5 - sr.top) / sr.height;
-        meterBar.style.setProperty('--p', Math.max(0, Math.min(1, p)).toFixed(3));
-      }
-
-      // Hero scene: tilt toward the pointer, and spread the panels apart as the hero scrolls away
-      if (scene) {
-        var sr2 = sceneBox.getBoundingClientRect();
-        if (sr2.bottom > 0 && sr2.top < vh) {
-          var sp = Math.max(0, Math.min(1, -sr2.top / (sr2.height * 0.9)));
-          rotX += ((-ptrY * 10 + sp * 14) - rotX) * 0.08;
-          rotY += ((ptrX * 14 - sp * 10) - rotY) * 0.08;
-          scene.style.transform = 'rotateX(' + rotX.toFixed(2) + 'deg) rotateY(' + rotY.toFixed(2) + 'deg)';
-          scenePanels.forEach(function (pn) {
-            var depth = parseFloat(pn.getAttribute('data-depth')) || 0;
-            pn.style.translate = (ptrX * depth * 26).toFixed(1) + 'px ' + (ptrY * depth * 20 - sp * depth * 60).toFixed(1) + 'px ' + (sp * depth * 120).toFixed(1) + 'px';
-          });
-        }
-      }
-
-      // Big photos grow from slightly smaller with rounder corners to full size as they arrive
-      zooms.forEach(function (z) {
-        var zr = z.getBoundingClientRect();
-        if (zr.bottom < -50 || zr.top > vh + 50) return;
-        var zp = Math.max(0, Math.min(1, (vh - zr.top) / (vh * 0.8)));
-        zp = 1 - Math.pow(1 - zp, 3);
-        z.style.transform = 'scale(' + (0.86 + 0.14 * zp).toFixed(4) + ')';
-        z.style.borderRadius = (36 - 22 * zp).toFixed(1) + 'px';
-      });
-
-      // Giant outline words drift sideways with scroll
-      giants.forEach(function (g) { g.style.translate = (-y * 0.18).toFixed(1) + 'px 0'; });
-    }
-    requestAnimationFrame(frame);
+      ticking = false;
+    };
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
   }
-  requestAnimationFrame(frame);
 
-  /* ---------- Products sub-navigation highlight ---------- */
+  /* ---------- Product index: image follows the cursor ---------- */
+  var list = $('.index-list');
+  var preview = $('.preview');
+  if (list && preview && finePointer && !reduce) {
+    var imgs = $$('img', preview);
+    var px = 0, py = 0, cx = 0, cy = 0, raf = null;
+    var loop = function () {
+      cx += (px - cx) * 0.18; cy += (py - cy) * 0.18;
+      preview.style.transform = 'translate3d(' + (cx + 28).toFixed(1) + 'px,' + (cy - 110).toFixed(1) + 'px,0)';
+      raf = Math.abs(px - cx) + Math.abs(py - cy) > 0.5 ? requestAnimationFrame(loop) : null;
+    };
+    list.addEventListener('pointermove', function (e) { px = e.clientX; py = e.clientY; if (!raf) raf = requestAnimationFrame(loop); });
+    $$('a', list).forEach(function (a, i) {
+      a.addEventListener('pointerenter', function (e) {
+        if (!preview.classList.contains('on')) { cx = px = e.clientX; cy = py = e.clientY; }
+        preview.classList.add('on');
+        imgs.forEach(function (im, j) { im.classList.toggle('on', i === j); });
+      });
+    });
+    list.addEventListener('pointerleave', function () { preview.classList.remove('on'); });
+  }
+
+  /* ---------- Products sub-navigation: highlight current section ---------- */
   var subLinks = $$('.subnav a');
   if (subLinks.length && 'IntersectionObserver' in window) {
     var map = {};
-    subLinks.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
-    var pio = new IntersectionObserver(function (entries) {
+    subLinks.forEach(function (a) { var id = a.getAttribute('href').slice(1); map[id] = a; });
+    var sio = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        subLinks.forEach(function (a) { a.classList.remove('on'); });
-        if (map[en.target.id]) map[en.target.id].classList.add('on');
+        if (en.isIntersecting) {
+          subLinks.forEach(function (a) { a.classList.remove('on'); });
+          var a = map[en.target.id];
+          if (a) { a.classList.add('on'); if (a.scrollIntoView && a.parentNode.parentNode.scrollWidth > a.parentNode.parentNode.clientWidth) a.parentNode.parentNode.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' }); }
+        }
       });
-    }, { rootMargin: '-40% 0px -55% 0px' });
-    Object.keys(map).forEach(function (id) { var t = document.getElementById(id); if (t) pio.observe(t); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    Object.keys(map).forEach(function (id) { var s = document.getElementById(id); if (s) sio.observe(s); });
   }
 
-  /* ---------- Contact map: load Google Maps only when asked ---------- */
-  $$('.map-facade').forEach(function (box) {
-    var btn = $('button', box);
-    if (!btn) return;
-    btn.addEventListener('click', function () {
-      var f = document.createElement('iframe');
-      f.src = box.getAttribute('data-map-src');
-      f.title = box.getAttribute('data-map-title');
-      f.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
-      f.setAttribute('allowfullscreen', '');
-      box.innerHTML = '';
-      box.classList.remove('map-facade');
-      box.appendChild(f);
-      f.setAttribute('tabindex', '0');
-      f.focus();
-    });
-  });
-
-  /* ---------- Footer year ---------- */
+  /* ---------- Year ---------- */
   $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
-  /* ---------- Pre-select product on the quote form from ?product= ---------- */
+  /* =====================================================================
+     QUOTE FORM
+     ===================================================================== */
   var form = $('#quote-form');
   if (form) {
-    try {
-      var want = new URLSearchParams(location.search).get('product');
-      var sel = form.querySelector('#f-category');
-      if (want && sel) {
-        Array.prototype.forEach.call(sel.options, function (o) { if (o.getAttribute('data-slug') === want) sel.value = o.value; });
-      }
-    } catch (err) { /* ignore */ }
-    initForm(form);
-  }
-
-  /* ---------- Quote form: validation, loading, success, errors ---------- */
-  function initForm(form) {
-    var status = $('.form-status', form);
+    var started = Date.now();
+    var status = $('.form-status', form.parentNode);
     var btn = $('button[type="submit"]', form);
-    var btnLabel = $('.label-text', btn);
-    var fields = $$('.field', form);
+    var catSel = form.elements.category;
+    var prodSel = form.elements.product;
 
-    function check(field) {
-      var input = $('input, select, textarea', field);
-      if (!input) return true;
-      var ok = input.checkValidity();
-      if (ok && input.type === 'tel' && input.value.trim()) ok = input.value.replace(/[^\d]/g, '').length >= 7;
-      field.classList.toggle('invalid', !ok);
-      input.setAttribute('aria-invalid', ok ? 'false' : 'true');
-      return ok;
+    // Product names grouped by category, for the second dropdown.
+    var PRODUCTS = {
+      'Paper grades': ['Kraftliner', 'Testliner', 'White Top Testliner', 'Fluting paper', 'Other paper grade'],
+      'Packaging board and materials': ['Packaging board', 'Paperboard', 'Carton-making materials', 'Corrugated packaging materials', 'Other board grade'],
+      'Agricultural commodities': ['Maize', 'Selected grains'],
+      'Other / not sure': ['Not sure yet']
+    };
+    function fillProducts(selected) {
+      var list = PRODUCTS[catSel.value] || [];
+      prodSel.innerHTML = '<option value="">' + (list.length ? 'Select a product' : 'Choose category first') + '</option>' +
+        list.map(function (p) { return '<option' + (p === selected ? ' selected' : '') + '>' + p + '</option>'; }).join('');
+      prodSel.disabled = !list.length;
     }
-    fields.forEach(function (f) {
-      var input = $('input, select, textarea', f);
-      if (!input) return;
-      input.addEventListener('blur', function () { if (input.value) check(f); });
-      input.addEventListener('input', function () { if (f.classList.contains('invalid')) check(f); });
+    catSel.addEventListener('change', function () { fillProducts(); });
+
+    // Prefill from links such as contact.html?product=Kraftliner#quote
+    var params = new URLSearchParams(location.search);
+    var want = params.get('product');
+    if (want) {
+      Object.keys(PRODUCTS).forEach(function (c) { if (PRODUCTS[c].indexOf(want) > -1) { catSel.value = c; } });
+    }
+    fillProducts(want);
+
+    var rules = {
+      name: function (v) { return v.length >= 2 || 'Please enter your full name.'; },
+      company: function (v) { return v.length >= 2 || 'Please enter your company name.'; },
+      email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || 'Please enter a valid email address, e.g. name@company.com.'; },
+      phone: function (v) { return !v || /^[+()\d\s-]{7,20}$/.test(v) || 'Please enter a valid phone number, or leave it blank.'; },
+      category: function (v) { return !!v || 'Please choose a product category.'; },
+      product: function (v) { return !!v || 'Please choose a product.'; },
+      quantity: function (v) { return v.length >= 1 || 'Please give an approximate quantity (e.g. 50 tonnes).'; },
+      privacy: function (v, el) { return el.checked || 'Please confirm you have read the privacy policy.'; }
+    };
+    function check(el) {
+      var rule = rules[el.name];
+      if (!rule) return true;
+      var v = (el.value || '').trim();
+      var res = rule(v, el);
+      var field = el.closest('.field') || el.closest('.consent');
+      var err = document.getElementById(el.getAttribute('aria-describedby'));
+      if (res === true) { field && field.classList.remove('invalid'); el.removeAttribute('aria-invalid'); if (err) err.textContent = ''; return true; }
+      if (field) field.classList.add('invalid');
+      el.setAttribute('aria-invalid', 'true');
+      if (err) err.textContent = res;
+      return false;
+    }
+    $$('input, select, textarea', form).forEach(function (el) {
+      el.addEventListener('blur', function () { if (el.value || el.closest('.invalid')) check(el); });
+      el.addEventListener('input', function () { if (el.closest('.invalid')) check(el); });
+      el.addEventListener('change', function () { if (el.closest('.invalid')) check(el); });
     });
 
-    function setStatus(type, html) {
-      status.className = 'form-status ' + type;
+    function say(kind, html) {
+      status.className = 'form-status show ' + kind;
       status.innerHTML = html;
       status.setAttribute('tabindex', '-1');
-      status.focus();
+      status.focus({ preventScroll: false });
     }
 
-    function summary(data) {
-      var lines = [
-        'Quote request from the Lonar website',
+    function summary(d) {
+      return [
+        'Request for quotation, via the Lonar website',
         '',
-        'Name: ' + data.get('name'),
-        'Company: ' + data.get('company'),
-        'Email: ' + data.get('email'),
-        'Phone: ' + data.get('phone'),
-        'Product category: ' + data.get('category'),
-        'Material / specification: ' + (data.get('specification') || '-'),
-        'Quantity: ' + (data.get('quantity') || '-'),
-        'Delivery location: ' + (data.get('location') || '-'),
+        'Name: ' + d.name,
+        'Company: ' + d.company,
+        'Email: ' + d.email,
+        'Telephone: ' + (d.phone || '-'),
+        'Category: ' + d.category,
+        'Product: ' + d.product,
+        'Specification: ' + (d.specification || '-'),
+        'Quantity: ' + d.quantity,
         '',
-        (data.get('message') || '')
-      ];
-      return lines.join('\n').trim();
+        'Message:',
+        d.message || '-'
+      ].join('\n');
     }
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      if ($('.hp input', form) && $('.hp input', form).value) return; // spam trap
-      var firstBad = null;
-      fields.forEach(function (f) { if (!check(f) && !firstBad) firstBad = f; });
-      if (firstBad) {
-        setStatus('bad', 'Please check the highlighted fields and try again.');
-        var inp = $('input, select, textarea', firstBad); if (inp) inp.focus();
+      status.className = 'form-status';
+      var els = $$('input, select, textarea', form).filter(function (el) { return rules[el.name]; });
+      var bad = els.filter(function (el) { return !check(el); });
+      if (bad.length) { bad[0].focus(); return; }
+
+      // Spam checks: hidden honeypot field and a minimum fill time.
+      if (form.elements.website && form.elements.website.value) return;
+      if (Date.now() - started < 3000) { say('bad', 'That was very quick. Please check your details and press send again.'); started = 0; return; }
+
+      var d = {};
+      ['name', 'company', 'email', 'phone', 'category', 'product', 'specification', 'quantity', 'message'].forEach(function (k) {
+        d[k] = (form.elements[k] && form.elements[k].value || '').trim().slice(0, 4000);
+      });
+
+      if (!CONFIG.web3formsKey) {
+        // No delivery service configured yet: hand over to the visitor's email app.
+        var subject = 'Quote request: ' + d.product + ' (' + d.company + ')';
+        var href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(summary(d));
+        say('info', '<strong>Your email app should now open</strong> with your enquiry written out to ' + CONFIG.email + '. Please press send there to deliver it. If nothing opened, email us directly at <a href="mailto:' + CONFIG.email + '">' + CONFIG.email + '</a>.');
+        window.location.href = href;
         return;
       }
-      var data = new FormData(form);
-      btn.classList.add('is-loading'); btn.disabled = true;
-      if (btnLabel) btnLabel.textContent = 'Sending…';
 
-      function done() { btn.classList.remove('is-loading'); btn.disabled = false; if (btnLabel) btnLabel.textContent = 'Send enquiry'; }
-
-      if (WEB3FORMS_KEY) {
-        data.append('access_key', WEB3FORMS_KEY);
-        data.append('subject', 'New quote request: ' + data.get('company'));
-        fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { Accept: 'application/json' }, body: data })
-          .then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j.success, j: j }; }); })
-          .then(function (res) {
-            done();
-            if (res.ok) { form.reset(); setStatus('ok', '<strong>Thank you, your enquiry has been sent.</strong> Our team will review your requirements and reply as soon as possible.'); }
-            else throw new Error('send failed');
-          })
-          .catch(function () {
-            done();
-            setStatus('bad', 'Sorry, your enquiry could not be sent. Please try again, or email us at <a href="mailto:' + EMAIL_TO + '">' + EMAIL_TO + '</a>.');
-          });
-      } else {
-        // No form service yet: open the visitor's email app with the enquiry already written out.
-        var mail = 'mailto:' + EMAIL_TO + '?subject=' + encodeURIComponent('Quote request: ' + (data.get('company') || data.get('name'))) +
-          '&body=' + encodeURIComponent(summary(data));
-        window.location.href = mail;
-        setTimeout(function () {
-          done();
-          setStatus('ok', '<strong>Your enquiry is ready.</strong> Your email app has opened with your details filled in. Just press send. ' +
-            'If nothing opened, <a href="' + mail + '">tap here</a> or email us at <a href="mailto:' + EMAIL_TO + '">' + EMAIL_TO + '</a>.');
-        }, 400);
-      }
+      form.classList.add('is-sending');
+      btn.disabled = true;
+      var payload = {
+        access_key: CONFIG.web3formsKey,
+        subject: 'Quote request: ' + d.product + ' (' + d.company + ')',
+        from_name: 'Lonar website',
+        replyto: d.email,
+        botcheck: '',
+        'Full name': d.name, 'Company': d.company, 'Email': d.email, 'Telephone': d.phone || '-',
+        'Product category': d.category, 'Product': d.product, 'Specification': d.specification || '-',
+        'Quantity': d.quantity, 'Message': d.message || '-'
+      };
+      var ctrl = 'AbortController' in window ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 20000);
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload), signal: ctrl ? ctrl.signal : undefined
+      }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (res) {
+          if (res.ok && res.j && res.j.success) {
+            form.reset(); fillProducts();
+            say('ok', '<strong>Thank you, your request has been sent.</strong> We will reply to ' + d.email.replace(/</g, '') + ' as soon as possible, usually within one working day.');
+          } else {
+            throw new Error((res.j && res.j.message) || 'Send failed');
+          }
+        })
+        .catch(function () {
+          say('bad', '<strong>Sorry, your request could not be sent.</strong> Please try again in a moment, or email us directly at <a href="mailto:' + CONFIG.email + '">' + CONFIG.email + '</a>.');
+        })
+        .then(function () { clearTimeout(timer); form.classList.remove('is-sending'); btn.disabled = false; });
     });
   }
+
+  /* =====================================================================
+     ANALYTICS (cookie-free providers only, off until configured)
+     ===================================================================== */
+  (function () {
+    var a = CONFIG.analytics || {};
+    var s = document.createElement('script');
+    s.defer = true;
+    if (a.provider === 'plausible' && a.domain) { s.src = 'https://plausible.io/js/script.js'; s.setAttribute('data-domain', a.domain); }
+    else if (a.provider === 'goatcounter' && a.code) { s.src = 'https://gc.zgo.at/count.js'; s.setAttribute('data-goatcounter', 'https://' + a.code + '.goatcounter.com/count'); }
+    else if (a.provider === 'cloudflare' && a.token) { s.src = 'https://static.cloudflareinsights.com/beacon.min.js'; s.setAttribute('data-cf-beacon', JSON.stringify({ token: a.token })); }
+    else return;
+    document.head.appendChild(s);
+  })();
 })();

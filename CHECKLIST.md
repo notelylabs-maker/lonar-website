@@ -2,36 +2,28 @@
 
 Search the files for `[CHECK]` to find where each missing detail goes.
 
-## Done
+## Done (December 2026 redesign)
 
-- [x] **Contact details:** email info@ltc-ltd.net, office Plot 294, Leventis Close, CBD, Abuja, FCT (with map and directions on the contact page)
-- [x] **Phone numbers removed:** both earlier numbers belong to a private individual and must not appear on the site. Phone and WhatsApp are switched off; the quote form sends to info@ltc-ltd.net
-- [x] **Photos:** waste-carton images replaced with imported paper reels (kraftliner and white-top testliner), new cartons, and sector photos
-- [x] **Company profile (Nov 2026):** diversified trading and procurement for manufacturing, hospitality and construction; six product lines; financial strength; commitment statement
-- [x] **About page:** company introduction, mission, vision, five core values (Integrity, Reliability, Quality, Efficiency, Partnership), competitive advantages and future outlook, all from the company profile
-- [x] **Services:** Local trading, Import trading (customs clearance, freight forwarding), Subsidiary support, Consultancy, plus paper and board expertise
-- [x] **Products:** paper reels and carton raw materials, packaging board, printing papers, cartons and packaging materials, tools and spare parts, housekeeping and cleaning supplies, construction and building materials, industrial consumables
-- [x] **Industries:** manufacturing, hospitality and construction, plus paper and packaging specialists (carton and box makers, printers, paper bag makers, packaging producers)
-- [x] **NASCO, Royal Pacific Group, shareholding, share capital:** not mentioned anywhere on the site
+- [x] **Positioning:** paper and paper-related raw materials are the primary business; agricultural commodities (maize, selected grains) are secondary. Construction, housekeeping, spare parts and other general-trading lines removed everywhere.
+- [x] **Logo:** redrawn with the chevrons pointing **upwards**. SVG + transparent PNG, horizontal logo and icon-only mark, light and dark versions, favicon set (`assets/images/brand/`, `favicon.*`, `icon-*.png`).
+- [x] **Map:** the old map pin resolved to Fraser Suites. Map and "Get directions" links removed; the contact page shows the address only.
+- [x] **Pages:** Home, About, Products, Industries, Services, Agricultural commodities, Contact / Request a Quote, Privacy, Terms, 404.
+- [x] **Quote form:** all requested fields, validation, spam protection (hidden honeypot + minimum fill time + Web3Forms server-side filtering), loading, success and error states. Never shows "sent" unless delivery is confirmed.
+- [x] **No invented facts:** no founding date, statistics, testimonials, certifications, partners, warehousing or shipping claims. No prices, GSM or stock levels published.
 
-## Still missing (left blank on the site)
+## Needed before launch
 
-- [ ] **Opening hours.** Footer and contact page
-- [ ] **Social media.** None for now
+- [ ] **Web3Forms access key** (free): go to web3forms.com with info@ltc-ltd.net, get the key emailed to that inbox, and paste it into `web3formsKey` in `assets/js/main.js`. Until then the form opens the visitor's email app with the enquiry written out.
+- [ ] **Verified office location:** "Plot 294, Leventis Close, CBD, Abuja" resolves on Google Maps to Fraser Suites. Confirm whether Lonar's office is inside that building (and which floor/suite), or send the correct address and map coordinates. A map will only be added once verified.
+- [ ] **Domain:** does Lonar own ltc-ltd.net? Then follow DOMAIN-SETUP.md.
+- [ ] **Privacy policy and terms** reviewed by Lonar's legal adviser (items marked "For review" on those pages).
 
-## Please confirm
+## Please confirm / send
 
-- [ ] **New Lonar phone / WhatsApp number:** to be acquired, registered and activated. Send it to switch phone and WhatsApp back on.
-- [ ] **Domain:** the email uses **ltc-ltd.net**. Does Lonar own that domain? If so, the website can go on it (see DOMAIN-SETUP.md).
-- [ ] **Telecom equipment** is in the Memorandum but left off the site on purpose. Add it?
-- [ ] **Paper grades:** printing papers (uncoated woodfree, copier/laser, coated, label papers); corrugated papers (kraftliner, testliner, white-top liners, fluting, semi-chemical fluting); packaging board (duplex, triplex, FBB, SBS). Remove any grade Lonar does not trade.
-- [ ] **Kraft papers for bags and sacks.** List as a standard product?
-
-## Before launch
-
-- [ ] **Email enquiries from the form:** go to web3forms.com with info@ltc-ltd.net, get the free access key emailed to that inbox, and paste it into `assets/js/main.js` (see README). Until then the form opens the visitor's email app addressed to info@ltc-ltd.net.
-- [ ] Logo: a sharper or vector (SVG/PDF) version, if available
-- [ ] Photos: real photos of Lonar's stock, warehouse or deliveries (optional, recommended)
-- [ ] Privacy policy and terms reviewed by Lonar's legal adviser
-- [ ] WhatsApp enquiry tested from a phone
-- [ ] Everything in the launch checklist in DOMAIN-SETUP.md
+- [ ] **Paper grades actually traded:** kraftliner (brown; white-top on request), testliner, white top testliner, fluting (recycled; semi-chemical on request), packaging board (folding boxboard / coated board), paperboard (solid and grey board). Remove any Lonar does not trade.
+- [ ] **Agricultural commodities:** maize confirmed. Which other grains should be named?
+- [ ] **Photos:** a maize / grain photo for the agricultural section (currently an illustration). Real photos of Lonar's stock or deliveries, if any.
+- [ ] **New Lonar phone / WhatsApp number** once registered. Add where the `[CHECK] New Lonar phone` notes are.
+- [ ] **Opening hours** (footer and contact page).
+- [ ] **Analytics:** if wanted, choose a cookie-free provider (Plausible, GoatCounter or Cloudflare Web Analytics) and fill in `analytics` in `assets/js/main.js`. No cookie banner is needed for these.
+- [ ] Social media: none for now.

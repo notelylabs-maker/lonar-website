@@ -9,13 +9,13 @@ in any text editor (Notepad works; the free **Visual Studio Code** is nicer).
 | File or folder | What it is |
 |---|---|
 | `index.html` | Home page |
-| `about.html`, `products.html`, `services.html`, `industries.html`, `contact.html` | The main pages |
+| `about.html`, `products.html`, `industries.html`, `services.html`, `agriculture.html`, `contact.html` | The main pages |
 | `privacy.html`, `terms.html` | Privacy policy and terms of use |
 | `404.html` | The "page not found" page |
 | `assets/css/style.css` | All the styling. Colours, fonts and spacing are at the very top, under `:root` |
-| `assets/js/main.js` | Animations, the mobile menu and the quote form |
+| `assets/js/main.js` | Animations, the mobile menu and the quote form. Settings (email, form key, analytics) are at the top |
 | `assets/images/photos/` | Website photos (each in three sizes) |
-| `assets/images/brand/` | Logo files |
+| `assets/images/brand/` | Logo files: `lonar-logo.svg` (dark, for light backgrounds), `lonar-logo-light.svg` (for dark backgrounds), `lonar-mark*.svg` (icon only), plus transparent PNG copies for documents and email signatures |
 | `assets/images/og-image.jpg` | The preview picture shown when the site is shared on WhatsApp, LinkedIn, etc. |
 | `sitemap.xml`, `robots.txt` | Files that help Google find the pages |
 
@@ -32,12 +32,9 @@ phone number), use your editor's **Find in files** (Ctrl+Shift+F in VS Code) to 
 ## Phone and WhatsApp (currently switched off)
 
 The site shows **no phone number or WhatsApp button** until Lonar's own new number is registered and active.
-Contact is by email (`info@ltc-ltd.net`), the office address and the quote form.
+When it is ready, search all files for `[CHECK] New Lonar phone` and add the number where each note says.
 
-When the new number is ready, your developer can switch phone and WhatsApp back on everywhere with one setting.
-To do it by hand: search all files for `[CHECK] New Lonar phone` and add the number where each note says.
-
-The email address can be changed with Find in files.
+The email address can be changed with Find in files (and in `email` at the top of `assets/js/main.js`).
 
 ## How to add opening hours or other missing details
 
@@ -46,12 +43,18 @@ detail goes and what to paste. Replace the note with the real line. `CHECKLIST.m
 
 ## How to make the quote form send emails
 
-At the moment the form opens the visitor's email app with their enquiry already written out, addressed to info@ltc-ltd.net.
-To have enquiries sent automatically (no email app needed):
+At the moment the form opens the visitor's email app with their enquiry already written out, addressed to info@ltc-ltd.net. It never claims to have sent anything itself.
+To have enquiries delivered automatically:
 
-1. Go to **web3forms.com**, enter the email address that should receive enquiries (e.g. info@ltc-ltd.net), and they will email you a free "access key".
-2. In `assets/js/main.js`, paste it between the quotes on the line `var WEB3FORMS_KEY = '';`.
+1. Go to **web3forms.com**, enter info@ltc-ltd.net, and they will email a free "access key" to that inbox.
+2. In `assets/js/main.js`, paste it between the quotes on the line `web3formsKey: '',`. (This key is designed to be public: it can only send to that one inbox.)
 3. Save and publish. Send yourself a test enquiry.
+
+Spam protection: a hidden "honeypot" field, a minimum time before sending, and Web3Forms' own server-side filtering.
+
+## Analytics
+
+Off by default. To switch on a cookie-free provider (so no cookie banner is needed), fill in `analytics` at the top of `assets/js/main.js`.
 
 ## How to swap a photo
 
@@ -73,9 +76,9 @@ The site does not show prices. Prices are given in each quotation.
 
 At the top of `assets/css/style.css`:
 
-- `--green-900: #022D11` is the logo green.
-- `--gold: #BC8E47` is the logo gold.
-- Headings use the **Archivo** font and body text uses **Inter** (both free, open-licence fonts stored in `assets/fonts`).
+- `--green: #0A3D20` is the logo green; `--green-deep` is used for dark sections.
+- `--gold: #BF9140` is the logo gold.
+- Headings use the **Archivo** font and body text uses **Inter** (both free, open-licence fonts stored in `assets/fonts`). Sizes are in `--fs-*`.
 
 ## Publishing changes
 
@@ -86,5 +89,6 @@ The site is hosted free on GitHub Pages. After you change files:
 
 ## For developers
 
-The pages were first generated from templates kept outside this repository (`_dev/build.py`). The
-HTML in this repository is now the source of truth: edit it directly.
+The pages were generated from templates kept outside this repository. The HTML in this repository is
+the source of truth: edit it directly. The header, mobile menu and footer are repeated on every page.
+No build step, frameworks or external scripts: fonts are self-hosted and all JavaScript is in `main.js`.
