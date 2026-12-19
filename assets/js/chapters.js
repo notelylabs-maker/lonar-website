@@ -27,3 +27,26 @@
     try { sessionStorage.setItem('lonar-intro', '1'); } catch (e) {}
   } else if (loader) { root.classList.add('loaded'); }
 })();
+
+/* Hero depth on pointer + reels spin with scroll (transform only, measured once) */
+(function () {
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var stage = document.querySelector('.stage');
+  if (stage && fine && !reduce) {
+    var layers = Array.prototype.slice.call(stage.querySelectorAll('[data-depth]'));
+    var q = false, mx = 0, my = 0;
+    stage.addEventListener('pointermove', function (e) {
+      mx = e.clientX / window.innerWidth - .5; my = e.clientY / window.innerHeight - .5;
+      if (!q) { q = true; requestAnimationFrame(function () { q = false; layers.forEach(function (l) { var d = +l.getAttribute('data-depth'); l.style.transform = 'translate3d(' + (mx * -40 * d).toFixed(1) + 'px,' + (my * -26 * d).toFixed(1) + 'px,0)'; }); }); }
+    }, { passive: true });
+  }
+  if (reduce) return;
+  var spins = Array.prototype.slice.call(document.querySelectorAll('.spin, .spin-flat'));
+  var sq = false;
+  window.addEventListener('scroll', function () {
+    if (sq) return; sq = true;
+    requestAnimationFrame(function () { sq = false; var a = (window.scrollY * 0.12).toFixed(1); spins.forEach(function (g) { g.style.transform = 'rotate(' + a + 'deg)'; }); });
+  }, { passive: true });
+})();
