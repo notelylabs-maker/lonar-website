@@ -1124,3 +1124,19 @@ html.arrive.arrived::after { transform: translate3d(0, -100%, 0); transition: tr
 /* Safety: the arrival wipe clears itself even if scripts load slowly */
 html.arrive:not(.arrived)::after { animation: unwipe .7s var(--ease-io) 1.4s forwards; }
 @keyframes unwipe { to { transform: translate3d(0, -100%, 0); } }
+
+/* ---- Smoother section transitions (scroll-driven, off the main thread) ---- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .section.dark, .chain-sec, .cta, .paper-first, .expand, .marquee, .page-hero {
+      animation: sec-in linear both; animation-timeline: view(); animation-range: entry 0% entry 35%;
+    }
+    .section:not(.dark) > .wrap, .section--tight > .wrap {
+      animation: sec-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 30%;
+    }
+  }
+}
+@keyframes sec-in { from { transform: scale(.94) translate3d(0, 40px, 0); opacity: .4; border-radius: 28px; } to { transform: none; opacity: 1; border-radius: 0; } }
+@keyframes sec-rise { from { transform: translate3d(0, 48px, 0); opacity: 0; } to { transform: none; opacity: 1; } }
+.js [data-reveal="img"].in::before { animation-duration: 1.3s; }
+.js [data-reveal="img"] img { transition: transform 2s var(--ease), opacity .4s ease; }
