@@ -4,7 +4,7 @@ import pathlib as _pl
 ROOT = str(_pl.Path(__file__).resolve().parents[2])
 BASE = 'https://notelylabs-maker.github.io/lonar-website/'
 EMAIL = 'info@ltc-ltd.net'
-ASSET_V = '10'  # bump to force browsers to load fresh CSS/JS after an update
+ASSET_V = '9'  # bump to force browsers to load fresh CSS/JS after an update
 RC = 'RC 8080526'
 ADDR_LINES = ['Plot 294, Leventis Close', 'Central Business District', 'Abuja, FCT, Nigeria']
 G = json.load(open(os.path.join(os.path.dirname(__file__), 'glyphs.json')))

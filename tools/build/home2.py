@@ -1,23 +1,23 @@
 """Home page, chapter edition (Dec 2026): 2D take on the reference videos.
 Dark stage, giant wordmark behind one object, one idea per chapter, colour worlds."""
 from common import *
-import visuals, objects, objects2 as O2
+import visuals, objects
 from home import SLIDES, INDUSTRIES, anatomy_svg  # noqa
 
 CHAPTERS = [
     # id, world, word, headline, copy, object, product anchor
     ('kraftliner', 'kraft', 'Kraftliner', 'Built to carry weight.',
      'Virgin-fibre liner with high burst strength and moisture resistance, for heavy-duty, export and fresh-produce cartons.',
-     ('main', O2.reel('kraft','ck',label='KRAFTLINER',seed=11), O2.board_stack('bk'), ['Virgin kraft fibre','High burst strength','Moisture resistant']), 'kraftliner'),
+     objects.reel('kraft', 'ck'), 'kraftliner'),
     ('testliner', 'stone', 'Testliner', 'The everyday liner.',
      'Recycled-fibre liner: the economical choice for general-purpose cartons and inner liners.',
-     ('main', O2.reel('test','ct',label='TESTLINER',seed=12), O2.board_stack('bt', 6), ['Recycled fibre','Economical','General-purpose cartons']), 'testliner'),
+     objects.reel('test', 'ct'), 'testliner'),
     ('whitetop', 'paper', 'White Top', 'A face made for print.',
      'White Top Testliner gives branded and shelf-ready boxes a bright, clean printing surface.',
-     ('main', O2.reel('white','cw',label='WHITE TOP TESTLINER',seed=13), O2.carton('cc'), ['Bright white surface','Clean print','Shelf-ready boxes']), 'white-top'),
+     objects.reel('white', 'cw'), 'white-top'),
     ('fluting', 'copper', 'Fluting', 'The wave that holds it up.',
      'The corrugating medium between the liners. It gives board its thickness and crush resistance.',
-     ('main', O2.corrugated_roll('cr'), O2.board_piece('cp', 150), ['Corrugating medium','Thickness','Crush resistance']), 'fluting'),
+     objects.flute_roll('cf'), 'fluting'),
 ]
 
 FAQ = [
@@ -42,11 +42,7 @@ def run():
       <a class="link" href="contact.html?product={word.replace(' ', '%20') if word != 'White Top' else 'White%20Top%20Testliner'}{'' if word != 'Fluting' else '%20paper'}#quote"><span>Request a Quote</span></a>
       <a class="ch-more" href="products.html#{anchor}">Grade details</a>
     </div>
-    <div class="ch-obj"><div class="ch-glow" aria-hidden="true"></div>
-      <div class="ch-prop" aria-hidden="true">{obj[2]}</div>
-      <div class="ch-main">{obj[1]}</div>
-      <ul class="callouts" aria-hidden="true">{''.join(f'<li style="--i:{k}"><i></i><span>{c}</span></li>' for k, c in enumerate(obj[3]))}</ul>
-    </div>
+    <div class="ch-obj"><div class="ch-glow" aria-hidden="true"></div>{obj}</div>
   </div>
 </section>'''
 
@@ -54,38 +50,23 @@ def run():
     gal = ''.join(f'''
       <a class="g-card" href="industries.html#{a}" data-cursor="View">{img(p, alt, sizes='(min-width: 1024px) 30vw, 80vw')}<span class="in"><h3>{t}</h3><p>{d}</p></span></a>''' for (a, t, d, p, alt) in INDUSTRIES)
 
-    pre = '''<script src="assets/js/chapters.js?v=10" defer></script>
+    pre = '''<script src="assets/js/chapters.js?v=9" defer></script>
 <div class="loader" aria-hidden="true"><span class="loader-word">LONAR</span><span class="loader-n">0</span></div>
 <div class="worlds" aria-hidden="true"><i data-w="navy"></i><i data-w="kraft"></i><i data-w="stone"></i><i data-w="paper"></i><i data-w="copper"></i><i data-w="ivory"></i></div>
 '''
     body = f'''
-<!-- HERO: dark stage, giant wordmark behind a scene of reels -->
+<!-- HERO: dark stage, giant wordmark behind one object -->
 <section class="stage" data-world="navy" aria-labelledby="hero-title">
-  <div class="stage-light" aria-hidden="true"></div>
-  <div class="stage-word" aria-hidden="true">{''.join(f'<span style="--i:{k}">{c}</span>' for k, c in enumerate('LONAR'))}</div>
-  <div class="scene" aria-hidden="true">
-    <div class="ch-glow"></div>
-    <div class="sc-r sc-r--back1" data-depth="0.25">{O2.reel('white','hw',tail=False,seed=21)}</div>
-    <div class="sc-r sc-r--back2" data-depth="0.35">{O2.reel('test','ht',tail=False,seed=22)}</div>
-    <div class="sc-r sc-r--main" data-depth="0.6">{O2.reel('kraft','hk',label='KRAFTLINER',seed=23)}</div>
-    <div class="sc-p sc-p--1" data-depth="1.2">{O2.board_piece('p1',130)}</div>
-    <div class="sc-p sc-p--2" data-depth="1.6">{O2.board_piece('p2',90)}</div>
-    <div class="sc-p sc-p--3" data-depth="0.9">{O2.board_piece('p3',70)}</div>
-    <div class="dust">{''.join(f'<i style="--x:{(k*37)%100}%;--d:{6+(k*7)%9}s;--dl:-{(k*13)%11}s;--s:{2+(k%3)}px"></i>' for k in range(28))}</div>
-    <ul class="tags"><li class="t1"><i></i>Kraftliner</li><li class="t2"><i></i>White Top</li><li class="t3"><i></i>Testliner</li></ul>
-  </div>
+  <div class="stage-word" aria-hidden="true">LONAR</div>
+  <div class="stage-obj"><div class="ch-glow" aria-hidden="true"></div>{objects.reel('kraft', 'hk')}</div>
   <div class="wrap stage-in">
     <div class="stage-copy">
       <h1 id="hero-title" data-split>Paper and board.<br><em>Sourced for Nigeria.</em></h1>
       <p class="stage-lead">Kraftliner, testliner, fluting and packaging board for converters, printers and carton makers.</p>
       <div class="btn-row"><a class="btn btn--gold" href="contact.html#quote" data-magnetic=".25">Request a Quote {ARROW}</a><a class="btn btn--ghost-light" href="products.html">View products</a></div>
     </div>
-    <div class="stage-side">
-      <p class="stage-k">Paper grades</p>
-      <ul class="stage-grades" role="list">{''.join(f'<li><a href="#{c[0]}"><b>0{k+1}</b>{c[2]}</a></li>' for k, c in enumerate(CHAPTERS))}</ul>
-    </div>
+    <ul class="stage-grades" role="list">{''.join(f'<li><a href="#{c[0]}">{c[2]}</a></li>' for c in CHAPTERS)}</ul>
   </div>
-  <div class="stage-ticker" aria-hidden="true"><div>{'<span>Kraftliner</span><span>Testliner</span><span>White Top Testliner</span><span>Fluting</span><span>Packaging board</span><span>Paperboard</span>' * 4}</div></div>
 </section>
 
 <!-- STATEMENT -->
