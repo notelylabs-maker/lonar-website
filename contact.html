@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Contact &amp; Request a Quote | Lonar Trading Company Limited</title>
 <meta name="description" content="Request a quote for kraftliner, testliner, fluting paper, packaging board or agricultural commodities. Email info@ltc-ltd.net or use the enquiry form.">
-<meta name="robots" content="noindex">  <!-- PREVIEW ONLY: delete this line at launch (see DOMAIN-SETUP.md) -->
+<meta name="robots" content="noindex, nofollow">  <!-- PREVIEW ONLY: delete this line at launch (see DOMAIN-SETUP.md) -->
 <link rel="canonical" href="https://notelylabs-maker.github.io/lonar-website/contact.html">
 <meta name="theme-color" content="#08182D">
 <meta property="og:type" content="website">
@@ -25,11 +25,11 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/archivo-latin-1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin-3.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/fonts.css?v=7">
-<link rel="stylesheet" href="assets/css/style.css?v=7">
+<link rel="stylesheet" href="assets/css/fonts.css?v=8">
+<link rel="stylesheet" href="assets/css/style.css?v=8">
 <script>(function(d){var c=" js";try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)c+=" still";if(sessionStorage.getItem("lonar-intro"))c+=" seen";if(sessionStorage.getItem("lonar-wipe")){c+=" arrive";sessionStorage.removeItem("lonar-wipe")}}catch(e){}d.className+=c})(document.documentElement);</script>
-<script src="assets/js/motion.js?v=7" defer></script>
-<script src="assets/js/main.js?v=7" defer></script>
+<script src="assets/js/motion.js?v=8" defer></script>
+<script src="assets/js/main.js?v=8" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ContactPage", "name": "Contact Lonar Trading Company Limited", "url": "https://notelylabs-maker.github.io/lonar-website/contact.html", "about": {"@id": "https://notelylabs-maker.github.io/lonar-website/#organization"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://notelylabs-maker.github.io/lonar-website/"}, {"@type": "ListItem", "position": 2, "name": "Contact & Request a Quote", "item": "https://notelylabs-maker.github.io/lonar-website/contact.html"}]}</script>
 </head>
@@ -88,7 +88,6 @@
     </aside>
 
     <div class="form-card" id="quote">
-      <p class="label">Request a Quote</p>
       <h2 class="mt-s">Your requirement</h2>
       <p class="muted small mt-s">Fields marked <span aria-hidden="true" style="color:var(--copper-text)">*</span><span class="sr-only">with an asterisk</span> are required.</p>
       <form id="quote-form" novalidate>
@@ -101,7 +100,7 @@
           <div class="field"><label for="f-product">Product<span class="req" aria-hidden="true">*</span></label><select id="f-product" name="product" required aria-describedby="e-product"><option value="">Select a category first</option></select><span class="err" id="e-product" aria-live="polite"></span></div>
           <div class="cond" data-cond="paper" hidden>
             <p class="form-group-title">Paper &amp; board specification</p>
-            <div class="field"><label for="f-gsm">Basis weight (GSM)<span class="opt">(optional)</span></label><input id="f-gsm" name="gsm" maxlength="40" inputmode="text" placeholder="e.g. 150, or 125–175" aria-describedby="e-gsm"><span class="err" id="e-gsm" aria-live="polite"></span></div>
+            <div class="field"><label for="f-gsm">Basis weight (GSM)<span class="opt">(optional)</span></label><input id="f-gsm" name="gsm" maxlength="40" inputmode="text" placeholder="e.g. 150, or 125-175" aria-describedby="e-gsm"><span class="err" id="e-gsm" aria-live="polite"></span></div>
             <div class="field"><label for="f-size">Reel width or sheet size<span class="opt">(optional)</span></label><input id="f-size" name="size" maxlength="120" placeholder="e.g. 1,600 mm reel, 76 mm core"></div>
           </div>
           <div class="cond" data-cond="agri" hidden>
@@ -121,6 +120,20 @@
       </form>
       <div class="form-status" role="status" aria-live="polite"></div>
     </div>
+  </div>
+</section>
+
+<section class="section white" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="section-head"><h2 id="faq-title">Straight answers.</h2></div>
+    <dl class="faq" data-stagger="70">
+      <div><dt>Do you manufacture paper?</dt><dd>No. Lonar is a trading and sourcing company. We find the right grade from our supply sources and agree the specification, price and delivery terms with you in writing.</dd></div>
+      <div><dt>Why are there no prices on the website?</dt><dd>Paper and board prices move with the market. Each quotation confirms the current price, quantity and delivery terms for your order.</dd></div>
+      <div><dt>What should I include in a request?</dt><dd>The grade, basis weight (GSM), reel width or sheet size, quantity and delivery location. If you are not sure of the grade, tell us what the boxes or products are for.</dd></div>
+      <div><dt>Can you source a grade that is not listed?</dt><dd>Often, yes. Send the grade and specification and we will confirm in writing whether, and on what terms, we can supply it.</dd></div>
+      <div><dt>Do you also trade agricultural commodities?</dt><dd>Yes, as a secondary activity: maize and selected grains for commercial buyers.</dd></div>
+      <div><dt>How will you reply?</dt><dd>By email, with a written quotation. If anything in your request needs clarifying, we will ask first.</dd></div>
+    </dl>
   </div>
 </section>
 
