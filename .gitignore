@@ -1,7 +1,3 @@
 /node_modules
 .DS_Store
 Thumbs.db
-.venv/
-__pycache__/
-raw/
-.claude/

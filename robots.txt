@@ -1,3 +1,4 @@
-# PREVIEW: blocks search engines until launch (see DOMAIN-SETUP.md)
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://notelylabs-maker.github.io/lonar-website/sitemap.xml
